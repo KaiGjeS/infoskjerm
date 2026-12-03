@@ -16,7 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,Calibri,Arial,sans-serif;overflow:hidden}
 /* 1600x900 design canvas scaled to fit */
-#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;padding:44px 60px;display:grid;grid-template-rows:auto auto 1fr auto;gap:30px}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;padding:44px 60px;display:grid;grid-template-rows:auto auto 1fr auto;gap:26px}
 header{display:flex;justify-content:space-between;align-items:flex-start}
 h1{margin:0;font-size:56px;line-height:1.05;font-weight:800}
 .sub{color:var(--mut);font-size:24px;margin-top:8px}
@@ -31,7 +31,7 @@ h1{margin:0;font-size:56px;line-height:1.05;font-weight:800}
 .kpi .s{grid-column:1/-1;color:var(--mut);font-size:17px;margin-top:10px}
 .main{display:grid;grid-template-columns:var(--lw,600px) 1fr;gap:40px;min-height:0}
 h2{margin:0 0 14px;font-size:30px;font-weight:700}
-.col{display:flex;flex-direction:column;min-height:0}
+.col{display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .alarm{display:flex;gap:18px;align-items:center;padding:16px 20px;margin-bottom:12px}
 .dot{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--bg)}
 .at{font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -42,10 +42,14 @@ h2{margin:0 0 14px;font-size:30px;font-weight:700}
 .mini .n{font-size:42px;font-weight:800;line-height:1.1;white-space:nowrap}
 .mini .n span{font-size:22px;color:var(--mut);font-weight:600}
 .mini .t{font-size:16px;color:var(--mut)}
-.job{display:flex;gap:18px;align-items:center;padding:14px 22px;margin-bottom:10px}
+.job{display:flex;gap:18px;align-items:center;padding:10px 22px;margin-bottom:8px}
 .pd{flex:none;width:18px;height:18px;border-radius:50%}
 .jt{font-size:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jm{font-size:16px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;font-weight:700;margin:6px 0 6px}
+.grp:first-child{margin-top:0}
+.grp .c{color:var(--mut);font-weight:600;font-size:16px}
+.none{color:var(--mut);font-size:16px;margin:0 0 6px 2px}
 .more{color:var(--mut);font-size:17px;margin:4px 0 0}
 .foot{margin-top:auto;color:var(--mut);font-size:16px;display:flex;gap:18px;align-items:center}
 .foot i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
@@ -69,8 +73,7 @@ h2{margin:0 0 14px;font-size:30px;font-weight:700}
   <section class="kpis" id="kpis"></section>
   <section class="main">
     <div class="col"><h2>Driftsstatus</h2><div id="alarms"></div><div class="mini" id="mini"></div></div>
-    <div class="col"><h2>Dagens jobber</h2><div id="msg"></div><div id="jobs"></div>
-      <div class="foot"><span>Prioritet:</span><span><i style="background:var(--red)"></i>Høy</span><span><i style="background:var(--amb)"></i>Middels</span><span><i style="background:var(--mut)"></i>Lav</span><span style="margin-left:auto">Kilder: LAFT og Evolo</span></div>
+    <div class="col"><h2>Jobber</h2><div id="msg"></div><div id="jobs"></div>
     </div>
   </section>
   <section class="vent" id="vent"></section>
@@ -89,7 +92,7 @@ const fit=()=>{const st=$('stage');const ar=innerWidth/Math.max(innerHeight,1);
   const k=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${k})`};
 addEventListener('resize',fit);fit();
 const pc=p=>p==='A'||p==='Høy'?'var(--red)':p==='B'||p==='Middels'?'var(--amb)':p==='C'?'var(--blu)':'var(--mut)';
-const PAGE_VERSION='3';
+const PAGE_VERSION='4';
 function render(d){
   // Ny versjon av tavla publisert? Last siden på nytt (uten mellomlager)
   if(d.page_version&&d.page_version!==PAGE_VERSION){location.replace(location.pathname+'?v='+encodeURIComponent(d.page_version));return}
@@ -101,7 +104,7 @@ function render(d){
   const al=d.alarms||[],un=al.filter(a=>!a.ack).length,hasA=al.some(a=>a.prio==='A');
   const k=[
     [al.length,'Aktive alarmer',al.length?(un?un+' ikke kvittert':'Alle kvittert'):'Alt normalt',al.length?(hasA?'var(--red)':'var(--amb)'):'var(--grn)'],
-    [(d.jobs_today||[]).length,'Jobber med frist i dag','Fra LAFT','var(--blu)'],
+    [(d.jobs_today||[]).length,'Jobber med frist i dag',((d.jobs_yesterday||[]).length?(d.jobs_yesterday.length+' ikke utført fra i går'):'Fra LAFT'),(d.jobs_yesterday||[]).length?'var(--red)':'var(--blu)'],
     [nz(d.new_last_24h,0),'Nye oppgaver siste døgn','Fra LAFT','var(--blu)'],
     [nz(d.open_total,'–'),'Åpne oppgaver','Ny, tildelt, under behandling','var(--mut)']];
   $('kpis').innerHTML=k.map(([v,l,s,c])=>`<div class="card kpi"><div class="v" style="color:${c}">${E(v)}</div><div class="l">${E(l)}</div><div class="s">${E(s)}</div></div>`).join('');
@@ -110,8 +113,11 @@ function render(d){
   const v=d.vent||[];$('vent').style.display=v.length?'grid':'none';
   $('vent').innerHTML=v.map(x=>`<div class="card"><div class="h">Ventilasjon ${E(x.id)} <span>· ${E(x.name)}</span></div><div><div class="n">${E(x.supply)} <span>°C</span></div><div class="t">Tilluft</div></div><div><div class="n">${E(x.extract)} <span>°C</span></div><div class="t">Avtrekk</div></div></div>`).join('');
   $('msg').innerHTML=d.message?`<div class="card msg">${E(d.message)}</div>`:'';
-  const j=d.jobs_today||[],max=d.message?5:6;
-  $('jobs').innerHTML=j.length?j.slice(0,max).map(x=>`<div class="card job"><div class="pd" style="background:${pc(x.prio)}"></div><div style="min-width:0"><div class="jt">${E(x.title)}</div><div class="jm">${E(x.building)}  ·  ${E(x.responsible)}  ·  ${E(x.state)}</div></div></div>`).join('')+(j.length>max?`<p class="more">+ ${j.length-max} flere i LAFT</p>`:''):'<div class="card ok">Ingen oppgaver med frist i dag</div>';
+  const row=x=>`<div class="card job"><div class="pd" style="background:${pc(x.prio)}"></div><div style="min-width:0"><div class="jt">${E(x.title)}</div><div class="jm">${E(x.building)}  ·  ${E(x.responsible)}  ·  ${E(x.state)}</div></div></div>`;
+  const groups=[['Ikke utført fra i går',d.jobs_yesterday,'var(--red)'],['I dag',d.jobs_today,'var(--ink)'],['I morgen',d.jobs_tomorrow,'var(--mut)']];
+  const sh=parseInt($('stage').style.height)||900;let left=(sh>=1150?8:sh>=1000?6:4)-(d.message?1:0);
+  $('jobs').innerHTML=groups.map(([t,l,c])=>{l=l||[];const show=l.slice(0,Math.max(0,Math.min(l.length,left)));left-=show.length;
+    return `<div class="grp"><span style="color:${c}">${E(t)}</span><span class="c">${l.length}</span></div>`+(l.length?show.map(row).join('')+(l.length>show.length?`<p class="more">+ ${l.length-show.length} flere i LAFT</p>`:''):'<p class="none">Ingen</p>')}).join('');
 }
 async function load(){
   try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;render(await r.json())}
