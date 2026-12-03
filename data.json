@@ -1,5 +1,5 @@
 {
- "updated": "12:55",
+ "updated": "13:04",
  "date_label": "Torsdag 3. desember 2026",
  "alarms": [
   {
@@ -24,17 +24,17 @@
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "10,3",
+   "value": "10,4",
    "unit": "°C"
   },
   {
    "label": "Tilluft bibliotek",
-   "value": "15,5",
+   "value": "15,1",
    "unit": "°C"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "95",
+   "value": "102",
    "unit": "kW"
   },
   {
@@ -44,18 +44,18 @@
   }
  ],
  "message": "",
- "updated_iso": "2026-12-03T12:55:22+01:00",
+ "updated_iso": "2026-12-03T13:04:28+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "22,0",
+   "supply": "22,1",
    "extract": "23,8"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "14,9",
+   "supply": "17,6",
    "extract": "24,0"
   },
   {
