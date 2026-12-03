@@ -1,5 +1,5 @@
 {
- "updated": "15:04",
+ "updated": "15:17",
  "date_label": "Torsdag 3. desember 2026",
  "alarms": [
   {
@@ -10,23 +10,31 @@
    "ack": true
   }
  ],
- "jobs_today": [],
- "new_last_24h": null,
- "open_total": null,
+ "jobs_today": [
+  {
+   "building": "S2 Lavblokk",
+   "title": "Kontroll/tømming av søppeldunker rundt kvartalet",
+   "responsible": "Geir Palmar Godø",
+   "prio": "Lav",
+   "state": "Tildelt"
+  }
+ ],
+ "new_last_24h": 0,
+ "open_total": 89,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "10,2",
+   "value": "10,3",
    "unit": "°C"
   },
   {
    "label": "Tilluft bibliotek",
-   "value": "16,8",
+   "value": "16,7",
    "unit": "°C"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "98",
+   "value": "97",
    "unit": "kW"
   },
   {
@@ -35,8 +43,8 @@
    "unit": "°C"
   }
  ],
- "message": "LAFT svarte ikke ved siste oppdatering – jobbdata mangler",
- "updated_iso": "2026-12-03T15:04:36+01:00",
+ "message": "",
+ "updated_iso": "2026-12-03T15:17:28+01:00",
  "vent": [
   {
    "id": "3601.001",
@@ -47,13 +55,13 @@
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "16,6",
-   "extract": "23,9"
+   "supply": "15,1",
+   "extract": "23,8"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "23,1",
+   "supply": "23,2",
    "extract": "23,7"
   }
  ],
