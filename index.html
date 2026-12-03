@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dagens innsikt – Rådhusdrift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vaktromstavle – rolig, lesbar på 4 meters avstand, ingen pynt
+   IDEA: tavla på vaktrommet: status øverst, dagens jobber som lapper
+   PICTURE: fire store nøkkeltall + alarmkort med prioritetsprikk
+   COLOUR and TYPE: mørk marine flate, rødt/gult/grønt kun for status; Inter
+   LAYOUT: fast 16:9-lerret som skaleres til skjermen */
+:root{color-scheme:dark;--bg:#0e1a2b;--card:#172a42;--ink:#fff;--mut:#9fb3c8;--red:#e5484d;--amb:#f2a900;--grn:#3cb371;--blu:#5aa9e6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,Calibri,Arial,sans-serif;overflow:hidden}
+/* 1600x900 design canvas scaled to fit */
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;padding:44px 60px;display:grid;grid-template-rows:auto auto 1fr;gap:34px}
+header{display:flex;justify-content:space-between;align-items:flex-start}
+h1{margin:0;font-size:56px;line-height:1.05;font-weight:800}
+.sub{color:var(--mut);font-size:24px;margin-top:8px}
+.upd{font-size:28px;color:var(--mut);text-align:right}
+.upd b{color:var(--ink)}
+.stale{display:none;margin-top:8px;font-size:18px;color:var(--amb);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.card{background:var(--card);border-radius:16px}
+.kpi{padding:20px 26px;display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:center}
+.kpi .v{font-size:76px;font-weight:800;line-height:1}
+.kpi .l{font-size:22px;font-weight:700;line-height:1.2}
+.kpi .s{grid-column:1/-1;color:var(--mut);font-size:17px;margin-top:10px}
+.main{display:grid;grid-template-columns:600px 1fr;gap:40px;min-height:0}
+h2{margin:0 0 14px;font-size:30px;font-weight:700}
+.col{display:flex;flex-direction:column;min-height:0}
+.alarm{display:flex;gap:18px;align-items:center;padding:16px 20px;margin-bottom:12px}
+.dot{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--bg)}
+.at{font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am{font-size:16px;color:var(--mut);margin-top:3px}
+.ok{padding:20px 24px;font-size:22px;font-weight:700;color:var(--grn);margin-bottom:12px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:auto}
+.mini .card{padding:16px 22px}
+.mini .n{font-size:42px;font-weight:800;line-height:1.1;white-space:nowrap}
+.mini .n span{font-size:22px;color:var(--mut);font-weight:600}
+.mini .t{font-size:16px;color:var(--mut)}
+.job{display:flex;gap:18px;align-items:center;padding:14px 22px;margin-bottom:10px}
+.pd{flex:none;width:18px;height:18px;border-radius:50%}
+.jt{font-size:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jm{font-size:16px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{color:var(--mut);font-size:17px;margin:4px 0 0}
+.foot{margin-top:auto;color:var(--mut);font-size:16px;display:flex;gap:18px;align-items:center}
+.foot i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.msg{padding:14px 22px;font-size:20px;font-weight:600;color:var(--amb);margin-bottom:10px}
+#err{display:none;position:absolute;top:0;left:0;right:0;bottom:0;place-items:center;font-size:28px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <header>
+    <div><h1>Dagens innsikt</h1><div class="sub" id="sub">Rådhusdrift</div></div>
+    <div><div class="upd">Oppdatert kl. <b id="upd">–</b></div><div class="stale" id="stale">Data er mer enn 2 timer gamle</div></div>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <section class="main">
+    <div class="col"><h2>Driftsstatus</h2><div id="alarms"></div><div class="mini" id="mini"></div></div>
+    <div class="col"><h2>Dagens jobber</h2><div id="msg"></div><div id="jobs"></div>
+      <div class="foot"><span>Prioritet:</span><span><i style="background:var(--red)"></i>Høy</span><span><i style="background:var(--amb)"></i>Middels</span><span><i style="background:var(--mut)"></i>Lav</span><span style="margin-left:auto">Kilder: LAFT og Evolo</span></div>
+    </div>
+  </section>
+</div>
+<div id="err">Henter data …</div>
+<script>
+{
+const nz=(v,f)=>v===undefined||v===null?f:v;
+const E=s=>String(nz(s,'')).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const fit=()=>{const st=$('stage');const k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`translate(-50%,-50%) scale(${k})`};
+addEventListener('resize',fit);fit();
+const pc=p=>p==='A'||p==='Høy'?'var(--red)':p==='B'||p==='Middels'?'var(--amb)':p==='C'?'var(--blu)':'var(--mut)';
+function render(d){
+  $('err').style.display='none';
+  $('sub').textContent='Rådhusdrift  ·  '+(d.date_label||'');
+  $('upd').textContent=d.updated||'–';
+  const age=d.updated_iso?(Date.now()-Date.parse(d.updated_iso))/36e5:0;
+  $('stale').style.display=age>2?'block':'none';
+  const al=d.alarms||[],un=al.filter(a=>!a.ack).length,hasA=al.some(a=>a.prio==='A');
+  const k=[
+    [al.length,'Aktive alarmer',al.length?(un?un+' ikke kvittert':'Alle kvittert'):'Alt normalt',al.length?(hasA?'var(--red)':'var(--amb)'):'var(--grn)'],
+    [(d.jobs_today||[]).length,'Jobber med frist i dag','Fra LAFT','var(--blu)'],
+    [nz(d.new_last_24h,0),'Nye oppgaver siste døgn','Fra LAFT','var(--blu)'],
+    [nz(d.open_total,'–'),'Åpne oppgaver','Ny, tildelt, under behandling','var(--mut)']];
+  $('kpis').innerHTML=k.map(([v,l,s,c])=>`<div class="card kpi"><div class="v" style="color:${c}">${E(v)}</div><div class="l">${E(l)}</div><div class="s">${E(s)}</div></div>`).join('');
+  $('alarms').innerHTML=al.length?al.slice(0,3).map(a=>`<div class="card alarm"><div class="dot" style="background:${pc(a.prio)}">${E(a.prio)}</div><div style="min-width:0"><div class="at">${E(a.text)}</div><div class="am">${E(a.site)} · siden ${E(a.since)} · <span style="color:${a.ack?'inherit':'var(--amb)'}">${a.ack?'kvittert':'IKKE KVITTERT'}</span></div></div></div>`).join('')+(al.length>3?`<p class="more">+ ${al.length-3} flere alarmer i Evolo</p>`:''):'<div class="card ok">Ingen aktive alarmer</div>';
+  $('mini').innerHTML=(d.kpis||[]).slice(0,4).map(x=>`<div class="card"><div class="n">${E(x.value)} <span>${E(x.unit)}</span></div><div class="t">${E(x.label)}</div></div>`).join('');
+  $('msg').innerHTML=d.message?`<div class="card msg">${E(d.message)}</div>`:'';
+  const j=d.jobs_today||[],max=d.message?5:6;
+  $('jobs').innerHTML=j.length?j.slice(0,max).map(x=>`<div class="card job"><div class="pd" style="background:${pc(x.prio)}"></div><div style="min-width:0"><div class="jt">${E(x.title)}</div><div class="jm">${E(x.building)}  ·  ${E(x.responsible)}  ·  ${E(x.state)}</div></div></div>`).join('')+(j.length>max?`<p class="more">+ ${j.length-max} flere i LAFT</p>`:''):'<div class="card ok">Ingen oppgaver med frist i dag</div>';
+}
+async function load(){
+  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;render(await r.json())}
+  catch(e){if(!$('upd').textContent||$('upd').textContent==='–'){$('err').style.display='grid';$('err').textContent='Fant ikke data – prøver igjen om litt'}}
+}
+load();setInterval(load,5*60*1000);
+}
+</script>
+</body>
+</html>
