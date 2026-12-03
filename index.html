@@ -89,7 +89,10 @@ const fit=()=>{const st=$('stage');const ar=innerWidth/Math.max(innerHeight,1);
   const k=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${k})`};
 addEventListener('resize',fit);fit();
 const pc=p=>p==='A'||p==='Høy'?'var(--red)':p==='B'||p==='Middels'?'var(--amb)':p==='C'?'var(--blu)':'var(--mut)';
+const PAGE_VERSION='3';
 function render(d){
+  // Ny versjon av tavla publisert? Last siden på nytt (uten mellomlager)
+  if(d.page_version&&d.page_version!==PAGE_VERSION){location.replace(location.pathname+'?v='+encodeURIComponent(d.page_version));return}
   $('err').style.display='none';
   $('sub').textContent='Rådhusdrift  ·  '+(d.date_label||'');
   $('upd').textContent=d.updated||'–';
