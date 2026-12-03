@@ -1,5 +1,5 @@
 {
- "updated": "12:46",
+ "updated": "12:50",
  "date_label": "Torsdag 3. desember 2026",
  "alarms": [
   {
@@ -24,25 +24,25 @@
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "10,2",
+   "value": "10,3",
    "unit": "°C"
   },
   {
    "label": "Tilluft bibliotek",
-   "value": "16,5",
+   "value": "15,3",
    "unit": "°C"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "104",
+   "value": "95",
    "unit": "kW"
   },
   {
    "label": "Turtemp. NV-fasade",
-   "value": "52,3",
+   "value": "52,4",
    "unit": "°C"
   }
  ],
  "message": "",
- "updated_iso": "2026-12-03T12:46:55+01:00"
+ "updated_iso": "2026-12-03T12:50:10+01:00"
 }
