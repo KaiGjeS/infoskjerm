@@ -1,5 +1,5 @@
 {
- "updated": "12:07",
+ "updated": "12:46",
  "date_label": "Torsdag 3. desember 2026",
  "alarms": [
   {
@@ -10,9 +10,17 @@
    "ack": true
   }
  ],
- "jobs_today": [],
- "new_last_24h": null,
- "open_total": null,
+ "jobs_today": [
+  {
+   "building": "S2 Lavblokk",
+   "title": "Kontroll/tømming av søppeldunker rundt kvartalet",
+   "responsible": "Geir Palmar Godø",
+   "prio": "Lav",
+   "state": "Tildelt"
+  }
+ ],
+ "new_last_24h": 0,
+ "open_total": 89,
  "kpis": [
   {
    "label": "Utetemperatur",
@@ -35,6 +43,6 @@
    "unit": "°C"
   }
  ],
- "message": "LAFT svarte ikke ved siste oppdatering – jobbdata mangler",
- "updated_iso": "2026-12-03T12:07:33+01:00"
+ "message": "",
+ "updated_iso": "2026-12-03T12:46:55+01:00"
 }
