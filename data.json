@@ -1,5 +1,5 @@
 {
- "updated": "17:04",
+ "updated": "18:05",
  "date_label": "Torsdag 3. desember 2026",
  "alarms": [
   {
@@ -10,59 +10,51 @@
    "ack": true
   }
  ],
- "jobs_today": [
-  {
-   "building": "S2 Lavblokk",
-   "title": "Kontroll/tømming av søppeldunker rundt kvartalet",
-   "responsible": "Geir Palmar Godø",
-   "prio": "Lav",
-   "state": "Tildelt"
-  }
- ],
- "new_last_24h": 0,
- "open_total": 89,
+ "jobs_today": [],
+ "new_last_24h": null,
+ "open_total": null,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "10,6",
+   "value": "10,3",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "98",
+   "value": "75",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "81",
+   "value": "51",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "52,6",
+   "value": "53,0",
    "unit": "°C"
   }
  ],
- "message": "",
- "updated_iso": "2026-12-03T17:04:28+01:00",
+ "message": "LAFT svarte ikke ved siste oppdatering – jobbdata mangler",
+ "updated_iso": "2026-12-03T18:05:26+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
    "supply": "21,9",
-   "extract": "23,6"
+   "extract": "21,0"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "16,2",
-   "extract": "22,5"
+   "supply": "20,9",
+   "extract": "20,7"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "23,0",
-   "extract": "23,7"
+   "supply": "22,8",
+   "extract": "23,5"
   }
  ],
  "page_version": "4",
