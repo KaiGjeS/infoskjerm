@@ -1,6 +1,6 @@
 {
- "updated": "14:10",
- "date_label": "Onsdag 2. desember 2026",
+ "updated": "12:07",
+ "date_label": "Torsdag 3. desember 2026",
  "alarms": [
   {
    "prio": "A",
@@ -10,60 +10,31 @@
    "ack": true
   }
  ],
- "jobs_today": [
-  {
-   "building": "S4/S6 Kremmergaarden",
-   "title": "3615 – Ventilasjon: sjekk anlegg, filter og reimer",
-   "responsible": "Robert Relling",
-   "prio": "Middels",
-   "state": "Tildelt"
-  },
-  {
-   "building": "S4/S6 Kremmergaarden",
-   "title": "3612 – Ventilasjon: sjekk anlegg, filter og reimer",
-   "responsible": "Robert Relling",
-   "prio": "Middels",
-   "state": "Tildelt"
-  },
-  {
-   "building": "S4/S6 Kremmergaarden",
-   "title": "3611 – Ventilasjon 5. etg lavblokk: sjekk og filter",
-   "responsible": "Robert Relling",
-   "prio": "Middels",
-   "state": "Tildelt"
-  },
-  {
-   "building": "S2 Lavblokk",
-   "title": "Kontroll/tømming av søppeldunker rundt kvartalet",
-   "responsible": "Geir Palmar Godø",
-   "prio": "Lav",
-   "state": "Tildelt"
-  }
- ],
- "new_last_24h": 0,
- "open_total": 88,
+ "jobs_today": [],
+ "new_last_24h": null,
+ "open_total": null,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "8,7",
+   "value": "10,2",
    "unit": "°C"
   },
   {
    "label": "Tilluft bibliotek",
-   "value": "22,7",
+   "value": "16,5",
    "unit": "°C"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "115",
+   "value": "104",
    "unit": "kW"
   },
   {
    "label": "Turtemp. NV-fasade",
-   "value": "53,7",
+   "value": "52,3",
    "unit": "°C"
   }
  ],
- "message": "",
- "updated_iso": "2026-12-02T14:10:00+01:00"
+ "message": "LAFT svarte ikke ved siste oppdatering – jobbdata mangler",
+ "updated_iso": "2026-12-03T12:07:33+01:00"
 }
