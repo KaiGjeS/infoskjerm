@@ -1,6 +1,6 @@
 {
- "updated": "18:05",
- "date_label": "Torsdag 3. desember 2026",
+ "updated": "00:48",
+ "date_label": "Fredag 4. desember 2026",
  "alarms": [
   {
    "prio": "A",
@@ -10,54 +10,70 @@
    "ack": true
   }
  ],
- "jobs_today": [],
- "new_last_24h": null,
- "open_total": null,
+ "jobs_today": [
+  {
+   "building": "S2 Lavblokk",
+   "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
+   "responsible": "Geir Palmar Godø",
+   "prio": "Lav",
+   "state": "Tildelt"
+  }
+ ],
+ "new_last_24h": 0,
+ "open_total": 89,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "10,3",
+   "value": "10,8",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "75",
+   "value": "54",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "51",
+   "value": "40",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "53,0",
+   "value": "51,7",
    "unit": "°C"
   }
  ],
- "message": "LAFT svarte ikke ved siste oppdatering – jobbdata mangler",
- "updated_iso": "2026-12-03T18:05:26+01:00",
+ "message": "",
+ "updated_iso": "2026-12-04T00:48:54+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "21,9",
-   "extract": "21,0"
+   "supply": "22,3",
+   "extract": "21,2"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "20,9",
-   "extract": "20,7"
+   "supply": "23,2",
+   "extract": "22,1"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "22,8",
-   "extract": "23,5"
+   "supply": "21,9",
+   "extract": "22,3"
   }
  ],
  "page_version": "4",
  "jobs_yesterday": [],
- "jobs_tomorrow": []
+ "jobs_tomorrow": [
+  {
+   "building": "S4/S6 Kremmergaarden",
+   "title": "Rengjøring av rist i renne i S/Ø - 2U.",
+   "responsible": "Tom Erik Barstad",
+   "prio": "Høy",
+   "state": "Tildelt"
+  }
+ ]
 }
