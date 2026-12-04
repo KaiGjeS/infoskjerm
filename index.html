@@ -42,11 +42,12 @@ h2{margin:0 0 14px;font-size:30px;font-weight:700}
 .mini .n{font-size:42px;font-weight:800;line-height:1.1;white-space:nowrap}
 .mini .n span{font-size:22px;color:var(--mut);font-weight:600}
 .mini .t{font-size:16px;color:var(--mut)}
-.job{display:flex;gap:18px;align-items:center;padding:10px 22px;margin-bottom:8px}
+.job{display:flex;gap:18px;align-items:center;padding:8px 22px;margin-bottom:8px}
 .pd{flex:none;width:18px;height:18px;border-radius:50%}
+.td{border-radius:4px}
 .jt{font-size:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jm{font-size:16px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grp{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;font-weight:700;margin:6px 0 6px}
+.grp{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;font-weight:700;margin:4px 0 4px}
 .grp:first-child{margin-top:0}
 .grp .c{color:var(--mut);font-weight:600;font-size:16px}
 .none{color:var(--mut);font-size:16px;margin:0 0 6px 2px}
@@ -136,7 +137,7 @@ const fit=()=>{if(MOB)return;const st=$('stage');const ar=innerWidth/Math.max(in
   const k=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${k})`};
 addEventListener('resize',fit);fit();
 const pc=p=>p==='A'||p==='Høy'?'var(--red)':p==='B'||p==='Middels'?'var(--amb)':p==='C'?'var(--blu)':'var(--mut)';
-const PAGE_VERSION='5';
+const PAGE_VERSION='6';
 function render(d){
   // Ny versjon av tavla publisert? Last siden på nytt (uten mellomlager)
   if(d.page_version&&d.page_version!==PAGE_VERSION){q.set('v',d.page_version);location.replace(location.pathname+'?'+q);return}
@@ -160,7 +161,12 @@ function render(d){
   const row=x=>`<div class="card job"><div class="pd" style="background:${pc(x.prio)}"></div><div style="min-width:0"><div class="jt">${E(x.title)}</div><div class="jm">${E(x.building)}  ·  ${E(x.responsible)}  ·  ${E(x.state)}</div></div></div>`;
   const groups=[['Ikke utført fra i går',d.jobs_yesterday,'var(--red)'],['I dag',d.jobs_today,'var(--ink)'],['I morgen',d.jobs_tomorrow,'var(--mut)']];
   const sh=parseInt($('stage').style.height)||900;let left=MOB?99:(sh>=1150?8:sh>=1000?6:4)-(d.message?1:0);
-  $('jobs').innerHTML=groups.map(([t,l,c])=>{l=l||[];const show=l.slice(0,Math.max(0,Math.min(l.length,left)));left-=show.length;
+  // To do: åpne LAFT-oppgaver der teksten starter med «To do:» (uavhengig av frist)
+  const todo=d.todo||[];
+  const tshow=todo.slice(0,Math.max(0,Math.min(todo.length,MOB?99:Math.max(1,Math.floor((left-2)/2)))));if(todo.length&&!MOB)left-=tshow.length+2;
+  const trow=x=>row(x).replace('class="pd"','class="pd td"');
+  const thtml=todo.length?`<div class="grp"><span style="color:var(--amb)">To do</span><span class="c">${todo.length}</span></div>`+tshow.map(trow).join('')+(todo.length>tshow.length?`<p class="more">+ ${todo.length-tshow.length} flere to do i LAFT</p>`:''):'';
+  $('jobs').innerHTML=thtml+groups.map(([t,l,c])=>{l=l||[];const show=l.slice(0,Math.max(0,Math.min(l.length,left)));left-=show.length;
     return `<div class="grp"><span style="color:${c}">${E(t)}</span><span class="c">${l.length}</span></div>`+(l.length?show.map(row).join('')+(l.length>show.length?`<p class="more">+ ${l.length-show.length} flere i LAFT</p>`:''):'<p class="none">Ingen</p>')}).join('');
 }
 async function load(){
