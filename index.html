@@ -62,6 +62,46 @@ h2{margin:0 0 14px;font-size:30px;font-weight:700}
 .vent .t{font-size:15px;color:var(--mut)}
 .msg{padding:14px 22px;font-size:20px;font-weight:600;color:var(--amb);margin-bottom:10px}
 #err{display:none;position:absolute;top:0;left:0;right:0;bottom:0;place-items:center;font-size:28px;color:var(--mut)}
+/* MOBIL: på telefon (eller ?mobil=1) stables kortene og siden kan scrolles */
+html.m,html.m body{height:auto;overflow:auto}
+html.m #stage{position:static;width:auto;height:auto;transform:none;padding:16px 14px 28px;display:flex;flex-direction:column;gap:16px}
+html.m header{flex-wrap:wrap;gap:6px 16px}
+html.m h1{font-size:28px}
+html.m .sub{font-size:15px;margin-top:4px}
+html.m .upd{font-size:16px;text-align:left}
+html.m .stale{font-size:14px}
+html.m .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.m .card{border-radius:12px}
+html.m .kpi{padding:12px 14px;grid-template-columns:1fr;row-gap:4px}
+html.m .kpi .v{font-size:40px}
+html.m .kpi .l{font-size:15px}
+html.m .kpi .s{font-size:13px;margin-top:2px}
+html.m .main{display:flex;flex-direction:column;gap:18px}
+html.m .col{overflow:visible}
+html.m h2{font-size:20px;margin-bottom:10px}
+html.m .alarm{gap:12px;padding:12px 14px;margin-bottom:8px}
+html.m .dot{width:32px;height:32px;font-size:15px}
+html.m .at,html.m .jt{font-size:15px;white-space:normal}
+html.m .am,html.m .jm{font-size:13px;white-space:normal}
+html.m .ok{padding:14px 16px;font-size:16px;margin-bottom:8px}
+html.m .mini{gap:10px;margin-top:6px}
+html.m .mini .card{padding:12px 14px}
+html.m .mini .n{font-size:26px}
+html.m .mini .n span{font-size:15px}
+html.m .mini .t{font-size:13px}
+html.m .job{gap:12px;padding:10px 14px;margin-bottom:6px}
+html.m .pd{width:14px;height:14px}
+html.m .grp{font-size:15px;margin:10px 0 6px}
+html.m .grp .c,html.m .none,html.m .more{font-size:13px}
+html.m .vent{grid-template-columns:1fr;gap:10px}
+html.m .vent .card{padding:12px 14px}
+html.m .vent .h{font-size:14px}
+html.m .vent .n{font-size:26px}
+html.m .vent .n span{font-size:15px}
+html.m .vent .t{font-size:12px}
+html.m .msg{padding:12px 14px;font-size:15px}
+html.m #err{position:fixed;font-size:18px}
+@media (min-width:700px){html.m .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}html.m .main{display:grid;grid-template-columns:1fr 1fr}html.m .vent{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -84,7 +124,11 @@ h2{margin:0 0 14px;font-size:30px;font-weight:700}
 const nz=(v,f)=>v===undefined||v===null?f:v;
 const E=s=>String(nz(s,'')).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const fit=()=>{const st=$('stage');const ar=innerWidth/Math.max(innerHeight,1);
+// Mobil: telefon (korteste skjermside under 500 px) eller ?mobil=1; ?tv=1 tvinger TV-lerretet
+const q=new URLSearchParams(location.search);
+const MOB=q.has('mobil')||(!q.has('tv')&&Math.min(screen.width,screen.height)<500);
+if(MOB)document.documentElement.classList.add('m');
+const fit=()=>{if(MOB)return;const st=$('stage');const ar=innerWidth/Math.max(innerHeight,1);
   // Smalere felt (f.eks. Område A) får et smalere og høyere lerret, så teksten blir større
   const W=ar>=1.6?1600:ar>=1.3?1400:1240;const H=Math.max(900,Math.round(W/ar));
   st.style.width=W+'px';st.style.height=H+'px';
@@ -92,10 +136,10 @@ const fit=()=>{const st=$('stage');const ar=innerWidth/Math.max(innerHeight,1);
   const k=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${k})`};
 addEventListener('resize',fit);fit();
 const pc=p=>p==='A'||p==='Høy'?'var(--red)':p==='B'||p==='Middels'?'var(--amb)':p==='C'?'var(--blu)':'var(--mut)';
-const PAGE_VERSION='4';
+const PAGE_VERSION='5';
 function render(d){
   // Ny versjon av tavla publisert? Last siden på nytt (uten mellomlager)
-  if(d.page_version&&d.page_version!==PAGE_VERSION){location.replace(location.pathname+'?v='+encodeURIComponent(d.page_version));return}
+  if(d.page_version&&d.page_version!==PAGE_VERSION){q.set('v',d.page_version);location.replace(location.pathname+'?'+q);return}
   $('err').style.display='none';
   $('sub').textContent='Rådhusdrift  ·  '+(d.date_label||'');
   $('upd').textContent=d.updated||'–';
@@ -115,7 +159,7 @@ function render(d){
   $('msg').innerHTML=d.message?`<div class="card msg">${E(d.message)}</div>`:'';
   const row=x=>`<div class="card job"><div class="pd" style="background:${pc(x.prio)}"></div><div style="min-width:0"><div class="jt">${E(x.title)}</div><div class="jm">${E(x.building)}  ·  ${E(x.responsible)}  ·  ${E(x.state)}</div></div></div>`;
   const groups=[['Ikke utført fra i går',d.jobs_yesterday,'var(--red)'],['I dag',d.jobs_today,'var(--ink)'],['I morgen',d.jobs_tomorrow,'var(--mut)']];
-  const sh=parseInt($('stage').style.height)||900;let left=(sh>=1150?8:sh>=1000?6:4)-(d.message?1:0);
+  const sh=parseInt($('stage').style.height)||900;let left=MOB?99:(sh>=1150?8:sh>=1000?6:4)-(d.message?1:0);
   $('jobs').innerHTML=groups.map(([t,l,c])=>{l=l||[];const show=l.slice(0,Math.max(0,Math.min(l.length,left)));left-=show.length;
     return `<div class="grp"><span style="color:${c}">${E(t)}</span><span class="c">${l.length}</span></div>`+(l.length?show.map(row).join('')+(l.length>show.length?`<p class="more">+ ${l.length-show.length} flere i LAFT</p>`:''):'<p class="none">Ingen</p>')}).join('');
 }
