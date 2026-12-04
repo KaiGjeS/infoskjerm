@@ -1,5 +1,5 @@
 {
- "updated": "01:36",
+ "updated": "06:04",
  "date_label": "Fredag 4. desember 2026",
  "alarms": [
   {
@@ -38,52 +38,59 @@
    "responsible": "Steinar Engeseth",
    "prio": "",
    "state": "Tildelt"
+  },
+  {
+   "building": "S2 Lavblokk",
+   "title": "To do: ventilasjon div møterom",
+   "responsible": "Steinar Engeseth",
+   "prio": "",
+   "state": "Tildelt"
   }
  ],
- "new_last_24h": 3,
- "open_total": 92,
+ "new_last_24h": 4,
+ "open_total": 93,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "10,9",
+   "value": "10,8",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "70",
+   "value": "90",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "38",
+   "value": "47",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "51,1",
+   "value": "52,3",
    "unit": "°C"
   }
  ],
  "message": "",
- "updated_iso": "2026-12-04T01:36:00+01:00",
+ "updated_iso": "2026-12-04T06:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "22,5",
-   "extract": "20,9"
+   "supply": "23,1",
+   "extract": "21,6"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "23,4",
-   "extract": "22,1"
+   "supply": "23,8",
+   "extract": "22,7"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "21,9",
-   "extract": "22,3"
+   "supply": "22,0",
+   "extract": "22,2"
   }
  ],
  "page_version": "6",
@@ -97,5 +104,13 @@
    "state": "Tildelt"
   }
  ],
- "todo": []
+ "todo": [
+  {
+   "building": "S2 Lavblokk",
+   "title": "Ventilasjon div møterom",
+   "responsible": "Steinar Engeseth",
+   "prio": "",
+   "state": "Tildelt"
+  }
+ ]
 }
