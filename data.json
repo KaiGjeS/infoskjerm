@@ -1,5 +1,5 @@
 {
- "updated": "13:04",
+ "updated": "14:05",
  "date_label": "Fredag 4. desember 2026",
  "alarms": [
   {
@@ -33,22 +33,22 @@
    "state": "Tildelt"
   }
  ],
- "new_last_24h": 4,
- "open_total": 88,
+ "new_last_24h": 5,
+ "open_total": 89,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "11,0",
+   "value": "11,3",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "124",
+   "value": "129",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "85",
+   "value": "82",
    "unit": "kW"
   },
   {
@@ -58,7 +58,7 @@
   }
  ],
  "message": "",
- "updated_iso": "2026-12-04T13:04:00+01:00",
+ "updated_iso": "2026-12-04T14:05:00+01:00",
  "vent": [
   {
    "id": "3601.001",
@@ -69,14 +69,14 @@
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "14,9",
-   "extract": "23,8"
+   "supply": "16,1",
+   "extract": "23,9"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "17,3",
-   "extract": "22,9"
+   "supply": "16,8",
+   "extract": "22,8"
   }
  ],
  "page_version": "7",
@@ -87,6 +87,13 @@
    "title": "Rengjøring av rist i renne i S/Ø - 2U.",
    "responsible": "Tom Erik Barstad",
    "prio": "Høy",
+   "state": "Tildelt"
+  },
+  {
+   "building": "S1 Høyblokk",
+   "title": "Rydde/vaske lager i 1U (IT), varsle Tom Erik Strømmen…",
+   "responsible": "Steinar Engeseth",
+   "prio": "",
    "state": "Tildelt"
   }
  ],
