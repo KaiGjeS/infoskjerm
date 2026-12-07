@@ -1,5 +1,5 @@
 {
- "updated": "07:04",
+ "updated": "08:04",
  "date_label": "Mandag 7. desember 2026",
  "alarms": [
   {
@@ -34,49 +34,49 @@
   }
  ],
  "new_last_24h": 0,
- "open_total": 89,
+ "open_total": 88,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "8,2",
+   "value": "9,2",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "80",
+   "value": "141",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "112",
+   "value": "104",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "53,9",
+   "value": "53,4",
    "unit": "°C"
   }
  ],
  "message": "",
- "updated_iso": "2026-12-07T07:04:00+01:00",
+ "updated_iso": "2026-12-07T08:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "22,1",
-   "extract": "23,7"
+   "supply": "22,2",
+   "extract": "23,8"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "22,0",
+   "supply": "21,3",
    "extract": "23,9"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
    "supply": "23,0",
-   "extract": "23,6"
+   "extract": "23,7"
   }
  ],
  "page_version": "7",
@@ -86,13 +86,6 @@
    "title": "Programmer ventilasjon i nye Kremmergaarden lørdag…",
    "responsible": "Steinar Engeseth",
    "prio": "Høy",
-   "state": "Tildelt"
-  },
-  {
-   "building": "S1 Høyblokk",
-   "title": "Programmer lysstyring for heiser. Åpent til lørdags…",
-   "responsible": "Steinar Engeseth",
-   "prio": "",
    "state": "Tildelt"
   }
  ],
