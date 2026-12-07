@@ -12,17 +12,17 @@
  ],
  "jobs_today": [
   {
-   "building": "S1 Høyblokk",
-   "title": "Rydde/vaske lager i 1U (IT), varsle Tom Erik Strømmen…",
-   "responsible": "Steinar Engeseth",
-   "prio": "",
-   "state": "Tildelt"
-  },
-  {
    "building": "S2 Lavblokk",
    "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
    "responsible": "Geir Palmar Godø",
    "prio": "Lav",
+   "state": "Tildelt"
+  },
+  {
+   "building": "S1 Høyblokk",
+   "title": "Rydde/vaske lager i 1U (IT), varsle Tom Erik Strømmen…",
+   "responsible": "Steinar Engeseth",
+   "prio": "",
    "state": "Tildelt"
   }
  ],
