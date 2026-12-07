@@ -1,6 +1,6 @@
 {
- "updated": "18:04",
- "date_label": "Fredag 4. desember 2026",
+ "updated": "06:04",
+ "date_label": "Mandag 7. desember 2026",
  "alarms": [
   {
    "prio": "A",
@@ -13,8 +13,8 @@
  "jobs_today": [
   {
    "building": "S4/S6 Kremmergaarden",
-   "title": "Programmer ventilasjon i nye Kremmergaarden lørdag…",
-   "responsible": "Steinar Engeseth",
+   "title": "Rengjøring av rist i renne i S/Ø - 2U.",
+   "responsible": "Tom Erik Barstad",
    "prio": "Høy",
    "state": "Tildelt"
   },
@@ -27,75 +27,75 @@
   },
   {
    "building": "S1 Høyblokk",
-   "title": "Programmer lysstyring for heiser. Åpent til lørdags…",
-   "responsible": "Steinar Engeseth",
-   "prio": "",
-   "state": "Tildelt"
-  }
- ],
- "new_last_24h": 5,
- "open_total": 89,
- "kpis": [
-  {
-   "label": "Utetemperatur",
-   "value": "11,1",
-   "unit": "°C"
-  },
-  {
-   "label": "Strøm nå (hovedtavle T5)",
-   "value": "92",
-   "unit": "kW"
-  },
-  {
-   "label": "Varmeeffekt nå",
-   "value": "78",
-   "unit": "kW"
-  },
-  {
-   "label": "Fj.v.-temp. sekundær",
-   "value": "51,9",
-   "unit": "°C"
-  }
- ],
- "message": "",
- "updated_iso": "2026-12-04T18:04:00+01:00",
- "vent": [
-  {
-   "id": "3601.001",
-   "name": "Kjernesone",
-   "supply": "22,1",
-   "extract": "23,8"
-  },
-  {
-   "id": "3601.002",
-   "name": "Vestfasade",
-   "supply": "16,2",
-   "extract": "23,7"
-  },
-  {
-   "id": "3601.003",
-   "name": "U01 og 1. etg",
-   "supply": "16,8",
-   "extract": "22,6"
-  }
- ],
- "page_version": "7",
- "jobs_yesterday": [],
- "jobs_tomorrow": [
-  {
-   "building": "S4/S6 Kremmergaarden",
-   "title": "Rengjøring av rist i renne i S/Ø - 2U.",
-   "responsible": "Tom Erik Barstad",
-   "prio": "Høy",
-   "state": "Tildelt"
-  },
-  {
-   "building": "S1 Høyblokk",
    "title": "Rydde/vaske lager i 1U (IT), varsle Tom Erik Strømmen…",
    "responsible": "Steinar Engeseth",
    "prio": "",
    "state": "Tildelt"
   }
  ],
+ "new_last_24h": 0,
+ "open_total": 89,
+ "kpis": [
+  {
+   "label": "Utetemperatur",
+   "value": "9,5",
+   "unit": "°C"
+  },
+  {
+   "label": "Strøm nå (hovedtavle T5)",
+   "value": "80",
+   "unit": "kW"
+  },
+  {
+   "label": "Varmeeffekt nå",
+   "value": "56",
+   "unit": "kW"
+  },
+  {
+   "label": "Fj.v.-temp. sekundær",
+   "value": "53,9",
+   "unit": "°C"
+  }
+ ],
+ "message": "",
+ "updated_iso": "2026-12-07T06:04:00+01:00",
+ "vent": [
+  {
+   "id": "3601.001",
+   "name": "Kjernesone",
+   "supply": "21,3",
+   "extract": "23,6"
+  },
+  {
+   "id": "3601.002",
+   "name": "Vestfasade",
+   "supply": "23,9",
+   "extract": "23,6"
+  },
+  {
+   "id": "3601.003",
+   "name": "U01 og 1. etg",
+   "supply": "17,3",
+   "extract": "23,2"
+  }
+ ],
+ "page_version": "7",
+ "jobs_yesterday": [
+  {
+   "building": "S4/S6 Kremmergaarden",
+   "title": "Programmer ventilasjon i nye Kremmergaarden lørdag…",
+   "responsible": "Steinar Engeseth",
+   "prio": "Høy",
+   "state": "Tildelt"
+  },
+  {
+   "building": "S1 Høyblokk",
+   "title": "Programmer lysstyring for heiser. Åpent til lørdags…",
+   "responsible": "Steinar Engeseth",
+   "prio": "",
+   "state": "Tildelt"
+  }
+ ],
+ "jobs_tomorrow": [],
  "todo": []
 }
