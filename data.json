@@ -1,6 +1,6 @@
 {
- "updated": "18:04",
- "date_label": "Mandag 7. desember 2026",
+ "updated": "06:04",
+ "date_label": "Tirsdag 8. desember 2026",
  "alarms": [
   {
    "prio": "A",
@@ -13,11 +13,60 @@
  "jobs_today": [
   {
    "building": "S2 Lavblokk",
-   "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
+   "title": "Test - Kontrollere og ev. tømme fulle søppeldunker run…",
    "responsible": "Geir Palmar Godø",
    "prio": "Lav",
    "state": "Tildelt"
+  }
+ ],
+ "new_last_24h": 0,
+ "open_total": 88,
+ "kpis": [
+  {
+   "label": "Utetemperatur",
+   "value": "4,7",
+   "unit": "°C"
   },
+  {
+   "label": "Strøm nå (hovedtavle T5)",
+   "value": "69",
+   "unit": "kW"
+  },
+  {
+   "label": "Varmeeffekt nå",
+   "value": "56",
+   "unit": "kW"
+  },
+  {
+   "label": "Fj.v.-temp. sekundær",
+   "value": "49,4",
+   "unit": "°C"
+  }
+ ],
+ "message": "",
+ "updated_iso": "2026-12-08T06:04:00+01:00",
+ "vent": [
+  {
+   "id": "3601.001",
+   "name": "Kjernesone",
+   "supply": "23,2",
+   "extract": "21,5"
+  },
+  {
+   "id": "3601.002",
+   "name": "Vestfasade",
+   "supply": "23,7",
+   "extract": "22,9"
+  },
+  {
+   "id": "3601.003",
+   "name": "U01 og 1. etg",
+   "supply": "21,8",
+   "extract": "22,2"
+  }
+ ],
+ "page_version": "7",
+ "jobs_yesterday": [
   {
    "building": "S1 Høyblokk",
    "title": "Rydde/vaske lager i 1U (IT), varsle Tom Erik Strømmen…",
@@ -26,62 +75,56 @@
    "state": "Tildelt"
   }
  ],
- "new_last_24h": 0,
- "open_total": 87,
- "kpis": [
+ "jobs_tomorrow": [
   {
-   "label": "Utetemperatur",
-   "value": "4,8",
-   "unit": "°C"
+   "building": "S3 Parkering",
+   "title": "Kontroll av trykk i glykolkurs ved vegg mot KIWI i 1.…",
+   "responsible": "Kai Rune Gjervik",
+   "prio": "Middels",
+   "state": "Tildelt"
   },
   {
-   "label": "Strøm nå (hovedtavle T5)",
-   "value": "82",
-   "unit": "kW"
+   "building": "S3 Parkering",
+   "title": "Kontroll av trykk i glykolkurs ved pappkomprimator i 1…",
+   "responsible": "Robert Relling",
+   "prio": "Middels",
+   "state": "Tildelt"
   },
   {
-   "label": "Varmeeffekt nå",
-   "value": "53",
-   "unit": "kW"
+   "building": "S3 Parkering",
+   "title": "Kontroll av trykk i glykolkurs ved reservert HC-parker…",
+   "responsible": "Robert Relling",
+   "prio": "Middels",
+   "state": "Tildelt"
   },
   {
-   "label": "Fj.v.-temp. sekundær",
-   "value": "49,2",
-   "unit": "°C"
-  }
- ],
- "message": "",
- "updated_iso": "2026-12-07T18:04:00+01:00",
- "vent": [
-  {
-   "id": "3601.001",
-   "name": "Kjernesone",
-   "supply": "21,3",
-   "extract": "20,5"
+   "building": "S3 Parkering",
+   "title": "Kontroll av trykk i glykolkurs S/V-hjørne i 2U.",
+   "responsible": "Robert Relling",
+   "prio": "Middels",
+   "state": "Tildelt"
   },
-  {
-   "id": "3601.002",
-   "name": "Vestfasade",
-   "supply": "22,0",
-   "extract": "21,1"
-  },
-  {
-   "id": "3601.003",
-   "name": "U01 og 1. etg",
-   "supply": "21,3",
-   "extract": "22,0"
-  }
- ],
- "page_version": "7",
- "jobs_yesterday": [
   {
    "building": "S4/S6 Kremmergaarden",
-   "title": "Programmer ventilasjon i nye Kremmergaarden lørdag…",
-   "responsible": "Steinar Engeseth",
-   "prio": "Høy",
+   "title": "Visuell sjekk og rengjøring om nødvendig under skraper…",
+   "responsible": "Tom Erik Barstad",
+   "prio": "Lav",
+   "state": "Tildelt"
+  },
+  {
+   "building": "S4/S6 Kremmergaarden",
+   "title": "Visuell sjekk og rengjøring under skraperister/matter…",
+   "responsible": "Tom Erik Barstad",
+   "prio": "Lav",
+   "state": "Tildelt"
+  },
+  {
+   "building": "Fellesarealer",
+   "title": "Kontroll av brannslukkeapparat.",
+   "responsible": "Robert Relling",
+   "prio": "Lav",
    "state": "Tildelt"
   }
  ],
- "jobs_tomorrow": [],
  "todo": []
 }
