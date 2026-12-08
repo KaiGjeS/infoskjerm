@@ -1,5 +1,5 @@
 {
- "updated": "13:03",
+ "updated": "14:04",
  "date_label": "Tirsdag 8. desember 2026",
  "alarms": [
   {
@@ -20,16 +20,16 @@
   }
  ],
  "new_last_24h": 0,
- "open_total": 76,
+ "open_total": 71,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "6,3",
+   "value": "5,8",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "131",
+   "value": "138",
    "unit": "kW"
   },
   {
@@ -44,24 +44,24 @@
   }
  ],
  "message": "",
- "updated_iso": "2026-12-08T13:03:00+01:00",
+ "updated_iso": "2026-12-08T14:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "21,1",
-   "extract": "23,6"
+   "supply": "21,3",
+   "extract": "23,5"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
    "supply": "21,6",
-   "extract": "23,7"
+   "extract": "23,6"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "21,3",
+   "supply": "21,4",
    "extract": "23,5"
   }
  ],
@@ -76,34 +76,6 @@
   }
  ],
  "jobs_tomorrow": [
-  {
-   "building": "S3 Parkering",
-   "title": "Kontroll av trykk i glykolkurs ved vegg mot KIWI i 1.…",
-   "responsible": "Kai Rune Gjervik",
-   "prio": "Middels",
-   "state": "Tildelt"
-  },
-  {
-   "building": "S3 Parkering",
-   "title": "Kontroll av trykk i glykolkurs ved pappkomprimator i 1…",
-   "responsible": "Robert Relling",
-   "prio": "Middels",
-   "state": "Tildelt"
-  },
-  {
-   "building": "S3 Parkering",
-   "title": "Kontroll av trykk i glykolkurs ved reservert HC-parker…",
-   "responsible": "Robert Relling",
-   "prio": "Middels",
-   "state": "Tildelt"
-  },
-  {
-   "building": "S3 Parkering",
-   "title": "Kontroll av trykk i glykolkurs S/V-hjørne i 2U.",
-   "responsible": "Robert Relling",
-   "prio": "Middels",
-   "state": "Tildelt"
-  },
   {
    "building": "S4/S6 Kremmergaarden",
    "title": "Visuell sjekk og rengjøring om nødvendig under skraper…",
