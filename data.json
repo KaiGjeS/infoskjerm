@@ -1,5 +1,5 @@
 {
- "updated": "07:04",
+ "updated": "08:04",
  "date_label": "Tirsdag 8. desember 2026",
  "alarms": [
   {
@@ -24,7 +24,7 @@
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "5,5",
+   "value": "7,0",
    "unit": "°C"
   },
   {
@@ -34,35 +34,35 @@
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "154",
+   "value": "166",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "49,6",
+   "value": "50,8",
    "unit": "°C"
   }
  ],
  "message": "",
- "updated_iso": "2026-12-08T07:04:00+01:00",
+ "updated_iso": "2026-12-08T08:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "20,9",
-   "extract": "23,6"
+   "supply": "21,1",
+   "extract": "23,7"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,3",
-   "extract": "24,5"
+   "supply": "20,5",
+   "extract": "24,7"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "21,1",
-   "extract": "23,2"
+   "supply": "21,2",
+   "extract": "23,3"
   }
  ],
  "page_version": "7",
