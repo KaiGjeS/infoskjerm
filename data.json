@@ -1,6 +1,6 @@
 {
- "updated": "18:04",
- "date_label": "Tirsdag 8. desember 2026",
+ "updated": "06:04",
+ "date_label": "Onsdag 9. desember 2026",
  "alarms": [
   {
    "prio": "A",
@@ -11,71 +11,6 @@
   }
  ],
  "jobs_today": [
-  {
-   "building": "S2 Lavblokk",
-   "title": "Test - Kontrollere og ev. tømme fulle søppeldunker run…",
-   "responsible": "Geir Palmar Godø",
-   "prio": "Lav",
-   "state": "Tildelt"
-  }
- ],
- "new_last_24h": 0,
- "open_total": 71,
- "kpis": [
-  {
-   "label": "Utetemperatur",
-   "value": "5,8",
-   "unit": "°C"
-  },
-  {
-   "label": "Strøm nå (hovedtavle T5)",
-   "value": "68",
-   "unit": "kW"
-  },
-  {
-   "label": "Varmeeffekt nå",
-   "value": "20",
-   "unit": "kW"
-  },
-  {
-   "label": "Fj.v.-temp. sekundær",
-   "value": "50,9",
-   "unit": "°C"
-  }
- ],
- "message": "",
- "updated_iso": "2026-12-08T18:04:00+01:00",
- "vent": [
-  {
-   "id": "3601.001",
-   "name": "Kjernesone",
-   "supply": "22,1",
-   "extract": "21,2"
-  },
-  {
-   "id": "3601.002",
-   "name": "Vestfasade",
-   "supply": "22,6",
-   "extract": "22,2"
-  },
-  {
-   "id": "3601.003",
-   "name": "U01 og 1. etg",
-   "supply": "21,6",
-   "extract": "23,4"
-  }
- ],
- "page_version": "7",
- "jobs_yesterday": [
-  {
-   "building": "S1 Høyblokk",
-   "title": "Rydde/vaske lager i 1U (IT), varsle Tom Erik Strømmen…",
-   "responsible": "Steinar Engeseth",
-   "prio": "",
-   "state": "Under behandling"
-  }
- ],
- "jobs_tomorrow": [
   {
    "building": "S4/S6 Kremmergaarden",
    "title": "Visuell sjekk og rengjøring om nødvendig under skraper…",
@@ -96,7 +31,63 @@
    "responsible": "Robert Relling",
    "prio": "Lav",
    "state": "Tildelt"
+  },
+  {
+   "building": "S2 Lavblokk",
+   "title": "Test - Kontrollere og ev. tømme fulle søppeldunker run…",
+   "responsible": "Geir Palmar Godø",
+   "prio": "Lav",
+   "state": "Tildelt"
   }
  ],
+ "new_last_24h": 0,
+ "open_total": 71,
+ "kpis": [
+  {
+   "label": "Utetemperatur",
+   "value": "9,0",
+   "unit": "°C"
+  },
+  {
+   "label": "Strøm nå (hovedtavle T5)",
+   "value": "75",
+   "unit": "kW"
+  },
+  {
+   "label": "Varmeeffekt nå",
+   "value": "13",
+   "unit": "kW"
+  },
+  {
+   "label": "Fj.v.-temp. sekundær",
+   "value": "48,5",
+   "unit": "°C"
+  }
+ ],
+ "message": "",
+ "updated_iso": "2026-12-09T06:04:00+01:00",
+ "vent": [
+  {
+   "id": "3601.001",
+   "name": "Kjernesone",
+   "supply": "22,4",
+   "extract": "21,8"
+  },
+  {
+   "id": "3601.002",
+   "name": "Vestfasade",
+   "supply": "23,5",
+   "extract": "23,1"
+  },
+  {
+   "id": "3601.003",
+   "name": "U01 og 1. etg",
+   "supply": "22,4",
+   "extract": "22,3"
+  }
+ ],
+ "page_version": "7",
+ "jobs_yesterday": [],
+ "jobs_tomorrow": [],
  "todo": []
 }
