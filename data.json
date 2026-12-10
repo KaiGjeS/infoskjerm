@@ -1,7 +1,21 @@
 {
- "updated": "07:04",
+ "updated": "08:04",
  "date_label": "Torsdag 10. desember 2026",
  "alarms": [
+  {
+   "prio": "A",
+   "text": "+LB=3601.008 - Miscellaneous - Frost Protection - Status (Frostvakt aktiv)",
+   "site": "Ålesund Rådhus",
+   "since": "10.12.2026",
+   "ack": false
+  },
+  {
+   "prio": "A",
+   "text": "+LB=3601.008 - Alarms - Common - A Alarm (En eller flere kritiske alarmer på ventilasjonsanlegg)",
+   "site": "Ålesund Rådhus",
+   "since": "10.12.2026",
+   "ack": false
+  },
   {
    "prio": "A",
    "text": "Kommunikasjonsalarm +HB=4320.001-XZB001",
@@ -24,45 +38,45 @@
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "2,7",
+   "value": "3,4",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "72",
+   "value": "145",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "29",
+   "value": "36",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "43,0",
+   "value": "43,4",
    "unit": "°C"
   }
  ],
  "message": "",
- "updated_iso": "2026-12-10T07:04:00+01:00",
+ "updated_iso": "2026-12-10T08:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "21,3",
-   "extract": "22,6"
+   "supply": "21,5",
+   "extract": "22,7"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,9",
+   "supply": "23,4",
    "extract": "22,1"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
    "supply": "21,5",
-   "extract": "22,5"
+   "extract": "22,6"
   }
  ],
  "page_version": "7",
