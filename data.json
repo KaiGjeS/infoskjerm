@@ -1,217 +1,7 @@
 {
- "updated": "11:05",
+ "updated": "12:04",
  "date_label": "Torsdag 10. desember 2026",
  "alarms": [
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=6210.002-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.002-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": true
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=3102.009-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=3601.006-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3601.002-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=3601.007-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.001-OUA001",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=4340.002-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.010-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.005-OUA001",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=3601.009-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3601.005-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.009-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3200.001-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3601.004-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=3700.004-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm Evolo GW (Broker)",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3601.003-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.004-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3604.013",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3601.008-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.008-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.007-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=4340.004-OUA001",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=3601.010-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.003-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3450.001-OUA001",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3601.001-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=3102.003-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=5620.001-XZB001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "10.12.2026",
-   "ack": false
-  },
   {
    "prio": "A",
    "text": "Kommunikasjonsalarm +HB=4320.001-XZB001",
@@ -234,45 +24,44 @@
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "–",
+   "value": "5,0",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "–",
+   "value": "154",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "–",
+   "value": "79",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "–",
+   "value": "42,7",
    "unit": "°C"
   }
  ],
- "message": "Evolo: gatewayene i rådhuset er frakoblet (kommunikasjonsalarmer fra 10:20) – måleverdier mangler",
- "updated_iso": "2026-12-10T11:05:00+01:00",
+ "updated_iso": "2026-12-10T12:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "–",
-   "extract": "–"
+   "supply": "21,2",
+   "extract": "22,9"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "–",
-   "extract": "–"
+   "supply": "21,5",
+   "extract": "22,7"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "–",
-   "extract": "–"
+   "supply": "21,4",
+   "extract": "22,5"
   }
  ],
  "page_version": "7",
