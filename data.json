@@ -1,154 +1,7 @@
 {
- "updated": "12:03",
+ "updated": "13:03",
  "date_label": "Fredag 11. desember 2026",
  "alarms": [
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3601.005-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3601.004-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=4340.004-OUA001",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=4340.002-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.005-OUA001",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=3601.010-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3601.001-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=6210.002-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3200.001-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=3700.004-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=3601.006-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3601.003-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3601.002-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3601.008-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=3601.009-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm Evolo GW (Broker)",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.004-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.003-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +LB=3102.009-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=4340.008-OUC001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3450.001-OUA001",
-   "site": "Ålesund Rådhus",
-   "since": "11.12.2026",
-   "ack": false
-  },
   {
    "prio": "A",
    "text": "Kommunikasjonsalarm +HB=4320.001-XZB001",
@@ -171,32 +24,32 @@
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "–",
+   "value": "6,5",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "–",
+   "value": "146",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "–",
+   "value": "81",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "–",
+   "value": "42,5",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-11T12:03:00+01:00",
+ "updated_iso": "2026-12-11T13:03:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "–",
-   "extract": "–"
+   "supply": "21,2",
+   "extract": "22,8"
   },
   {
    "id": "3601.002",
@@ -207,8 +60,8 @@
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "–",
-   "extract": "–"
+   "supply": "21,6",
+   "extract": "22,5"
   }
  ],
  "page_version": "7",
@@ -223,5 +76,5 @@
   }
  ],
  "todo": [],
- "message": "Evolo-gatewayene var frakoblet ved siste oppdatering – målinger mangler"
+ "message": "Gatewayen for 3601.002 Vestfasade var frakoblet – målinger derfra mangler, og varmeeffekten er uten dette anlegget"
 }
