@@ -1,5 +1,5 @@
 {
- "updated": "13:03",
+ "updated": "14:04",
  "date_label": "Fredag 11. desember 2026",
  "alarms": [
   {
@@ -29,21 +29,21 @@
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "146",
+   "value": "131",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "81",
+   "value": "93",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "42,5",
+   "value": "42,9",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-11T13:03:00+01:00",
+ "updated_iso": "2026-12-11T14:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
@@ -54,13 +54,13 @@
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "–",
-   "extract": "–"
+   "supply": "23,3",
+   "extract": "23,0"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "21,6",
+   "supply": "21,3",
    "extract": "22,5"
   }
  ],
@@ -76,5 +76,5 @@
   }
  ],
  "todo": [],
- "message": "Gatewayen for 3601.002 Vestfasade var frakoblet – målinger derfra mangler, og varmeeffekten er uten dette anlegget"
+ "message": ""
 }
