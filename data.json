@@ -1,5 +1,5 @@
 {
- "updated": "10:04",
+ "updated": "11:04",
  "date_label": "Fredag 11. desember 2026",
  "alarms": [
   {
@@ -19,49 +19,49 @@
    "state": "Tildelt"
   }
  ],
- "new_last_24h": 1,
+ "new_last_24h": 0,
  "open_total": 68,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "7,5",
+   "value": "–",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "141",
+   "value": "–",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "76",
+   "value": "–",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "42,1",
+   "value": "–",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-11T10:04:00+01:00",
+ "updated_iso": "2026-12-11T11:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "21,2",
-   "extract": "22,7"
+   "supply": "–",
+   "extract": "–"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,3",
-   "extract": "22,8"
+   "supply": "–",
+   "extract": "–"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "21,4",
-   "extract": "22,5"
+   "supply": "–",
+   "extract": "–"
   }
  ],
  "page_version": "7",
@@ -75,5 +75,6 @@
    "state": "Tildelt"
   }
  ],
- "todo": []
+ "todo": [],
+ "message": "Evolo-gatewayene var frakoblet ved siste oppdatering – målinger mangler"
 }
