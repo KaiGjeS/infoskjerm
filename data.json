@@ -1,7 +1,21 @@
 {
- "updated": "18:03",
- "date_label": "Fredag 11. desember 2026",
+ "updated": "06:04",
+ "date_label": "Mandag 14. desember 2026",
  "alarms": [
+  {
+   "prio": "A",
+   "text": "+LB=3601.006 Frostvakt aktiv",
+   "site": "Ålesund Rådhus",
+   "since": "12.12.2026",
+   "ack": false
+  },
+  {
+   "prio": "A",
+   "text": "+LB=3601.006 Kritisk alarm ventilasjonsanlegg (A-alarm)",
+   "site": "Ålesund Rådhus",
+   "since": "12.12.2026",
+   "ack": false
+  },
   {
    "prio": "A",
    "text": "Kommunikasjonsalarm +HB=4320.001-XZB001",
@@ -12,6 +26,13 @@
  ],
  "jobs_today": [
   {
+   "building": "S4/S6 Kremmergaarden",
+   "title": "Rengjøring av rist i renne i S/Ø - 2U.",
+   "responsible": "Tom Erik Barstad",
+   "prio": "Høy",
+   "state": "Tildelt"
+  },
+  {
    "building": "S2 Lavblokk",
    "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
    "responsible": "Geir Palmar Godø",
@@ -20,61 +41,53 @@
   }
  ],
  "new_last_24h": 0,
- "open_total": 68,
+ "open_total": 69,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "6,8",
+   "value": "6,7",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "–",
+   "value": "89",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "49",
+   "value": "59",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "43,5",
+   "value": "42,3",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-11T18:03:00+01:00",
+ "updated_iso": "2026-12-14T06:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "21,6",
-   "extract": "20,5"
+   "supply": "20,6",
+   "extract": "21,8"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "22,0",
-   "extract": "21,4"
+   "supply": "22,7",
+   "extract": "22,4"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "21,3",
-   "extract": "22,4"
+   "supply": "21,2",
+   "extract": "21,4"
   }
  ],
  "page_version": "7",
  "jobs_yesterday": [],
- "jobs_tomorrow": [
-  {
-   "building": "S4/S6 Kremmergaarden",
-   "title": "Rengjøring av rist i renne i S/Ø - 2U.",
-   "responsible": "Tom Erik Barstad",
-   "prio": "Høy",
-   "state": "Tildelt"
-  }
- ],
+ "jobs_tomorrow": [],
  "todo": [],
  "message": ""
 }
