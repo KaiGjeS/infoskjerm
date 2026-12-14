@@ -1,5 +1,5 @@
 {
- "updated": "14:04",
+ "updated": "15:04",
  "date_label": "Mandag 14. desember 2026",
  "alarms": [
   {
@@ -12,6 +12,13 @@
  ],
  "jobs_today": [
   {
+   "building": "S1 Høyblokk",
+   "title": "Bring gul vifte og slange fra 1U til serverrom 4. etg",
+   "responsible": "Tom Erik Barstad",
+   "prio": "Høy",
+   "state": "Tildelt"
+  },
+  {
    "building": "S2 Lavblokk",
    "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
    "responsible": "Geir Palmar Godø",
@@ -19,22 +26,22 @@
    "state": "Tildelt"
   }
  ],
- "new_last_24h": 0,
- "open_total": 68,
+ "new_last_24h": 1,
+ "open_total": 69,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "9,1",
+   "value": "8,4",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "162",
+   "value": "134",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "69",
+   "value": "70",
    "unit": "kW"
   },
   {
@@ -43,7 +50,7 @@
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-14T14:04:00+01:00",
+ "updated_iso": "2026-12-14T15:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
@@ -54,13 +61,13 @@
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,1",
+   "supply": "20,8",
    "extract": "22,6"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "20,8",
+   "supply": "21,0",
    "extract": "21,9"
   }
  ],
