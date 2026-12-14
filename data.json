@@ -1,21 +1,7 @@
 {
- "updated": "07:04",
+ "updated": "08:04",
  "date_label": "Mandag 14. desember 2026",
  "alarms": [
-  {
-   "prio": "A",
-   "text": "+LB=3601.006 Frostvakt aktiv",
-   "site": "Ålesund Rådhus",
-   "since": "12.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "+LB=3601.006 Kritisk alarm ventilasjonsanlegg (A-alarm)",
-   "site": "Ålesund Rådhus",
-   "since": "12.12.2026",
-   "ack": false
-  },
   {
    "prio": "A",
    "text": "Kommunikasjonsalarm +HB=4320.001-XZB001",
@@ -26,13 +12,6 @@
  ],
  "jobs_today": [
   {
-   "building": "S4/S6 Kremmergaarden",
-   "title": "Rengjøring av rist i renne i S/Ø - 2U.",
-   "responsible": "Tom Erik Barstad",
-   "prio": "Høy",
-   "state": "Tildelt"
-  },
-  {
    "building": "S2 Lavblokk",
    "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
    "responsible": "Geir Palmar Godø",
@@ -41,47 +20,47 @@
   }
  ],
  "new_last_24h": 0,
- "open_total": 69,
+ "open_total": 68,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "7,8",
+   "value": "8,7",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "90",
+   "value": "143",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "86",
+   "value": "81",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "41,2",
+   "value": "41,7",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-14T07:04:00+01:00",
+ "updated_iso": "2026-12-14T08:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
    "supply": "20,9",
-   "extract": "21,9"
+   "extract": "22,0"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "20,7",
-   "extract": "22,0"
+   "supply": "20,8",
+   "extract": "22,1"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "21,1",
+   "supply": "20,9",
    "extract": "21,6"
   }
  ],
