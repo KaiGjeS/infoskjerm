@@ -1,6 +1,6 @@
 {
- "updated": "18:04",
- "date_label": "Mandag 14. desember 2026",
+ "updated": "06:04",
+ "date_label": "Tirsdag 15. desember 2026",
  "alarms": [
   {
    "prio": "A",
@@ -12,13 +12,6 @@
  ],
  "jobs_today": [
   {
-   "building": "S1 Høyblokk",
-   "title": "Bring gul vifte og slange fra 1U til serverrom 4. etg",
-   "responsible": "Tom Erik Barstad",
-   "prio": "Høy",
-   "state": "Tildelt"
-  },
-  {
    "building": "S2 Lavblokk",
    "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
    "responsible": "Geir Palmar Godø",
@@ -27,53 +20,69 @@
   }
  ],
  "new_last_24h": 1,
- "open_total": 69,
+ "open_total": 70,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "9,5",
+   "value": "10,3",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "82",
+   "value": "68",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "27",
+   "value": "23",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "40,7",
+   "value": "38,8",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-14T18:04:00+01:00",
+ "updated_iso": "2026-12-15T06:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "20,7",
-   "extract": "20,3"
+   "supply": "20,1",
+   "extract": "19,0"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,3",
-   "extract": "21,1"
+   "supply": "21,8",
+   "extract": "20,3"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "20,1",
-   "extract": "20,3"
+   "supply": "20,7",
+   "extract": "20,1"
   }
  ],
  "page_version": "7",
- "jobs_yesterday": [],
- "jobs_tomorrow": [],
+ "jobs_yesterday": [
+  {
+   "building": "S1 Høyblokk",
+   "title": "Bring gul vifte og slange fra 1U til serverrom 4. etg",
+   "responsible": "Tom Erik Barstad",
+   "prio": "Høy",
+   "state": "Tildelt"
+  }
+ ],
+ "jobs_tomorrow": [
+  {
+   "building": "Fellesarealer",
+   "title": "Funksjonskontroll røykluker og trykksettingsvifter",
+   "responsible": "Robert Relling",
+   "prio": "Høy",
+   "state": "Tildelt"
+  }
+ ],
  "todo": [],
  "message": ""
 }
