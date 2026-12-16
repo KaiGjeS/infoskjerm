@@ -1,5 +1,5 @@
 {
- "updated": "12:06",
+ "updated": "12:20",
  "date_label": "Onsdag 16. desember 2026",
  "alarms": [
   {
@@ -50,28 +50,59 @@
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-16T12:06:00+01:00",
+ "updated_iso": "2026-12-16T12:20:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
    "supply": "21,3",
-   "extract": "22,5"
+   "extract": "22,5",
+   "on": true
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
    "supply": "20,9",
-   "extract": "22,6"
+   "extract": "22,6",
+   "on": true
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
    "supply": "20,8",
-   "extract": "21,8"
+   "extract": "21,8",
+   "on": true
+  },
+  {
+   "id": "3601.004",
+   "name": "Østfasade",
+   "supply": "20,9",
+   "extract": "22,0",
+   "on": true
+  },
+  {
+   "id": "3601.006",
+   "name": "Bibliotek",
+   "supply": "20,2",
+   "extract": "21,4",
+   "on": true
+  },
+  {
+   "id": "3601.008",
+   "name": "Div. møterom",
+   "supply": "20,8",
+   "extract": "21,3",
+   "on": true
+  },
+  {
+   "id": "3601.010",
+   "name": "Kantine",
+   "supply": "22,4",
+   "extract": "24,4",
+   "on": true
   }
  ],
- "page_version": "8",
+ "page_version": "9",
  "jobs_yesterday": [
   {
    "building": "S1 Høyblokk",
@@ -100,8 +131,7 @@
  "todo": [],
  "message": "",
  "pressure": {
-  "id": "3200.001",
-  "label": "Trykk (RPB001)",
+  "label": "Trykk varmeanlegg",
   "value": "2,03",
   "unit": "bar",
   "low": false

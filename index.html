@@ -57,14 +57,21 @@ h2{margin:0 0 14px;font-size:30px;font-weight:700}
 .more{color:var(--mut);font-size:17px;margin:4px 0 0}
 .foot{margin-top:auto;color:var(--mut);font-size:16px;display:flex;gap:18px;align-items:center}
 .foot i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.vent{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.vent .card{padding:14px 20px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
-.vent .h{grid-column:1/-1;font-size:18px;font-weight:700;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vent .h span{color:var(--mut);font-weight:600}
-.vent .n{font-size:34px;font-weight:800;line-height:1.1;white-space:nowrap}
-.vent .n span{font-size:18px;color:var(--mut);font-weight:600}
-.vent .t{font-size:15px;color:var(--mut);white-space:nowrap}
-.vent .pr{grid-template-columns:1fr}
+.vent{display:grid;grid-template-columns:repeat(var(--vn,7),minmax(0,1fr));gap:12px}
+.vent .card{container-type:inline-size;padding:10px 12px 10px 14px;border-left:6px solid var(--mut)}
+.vent .card.on{border-left-color:var(--grn);background:linear-gradient(90deg,rgba(60,179,113,.18),var(--card) 55%)}
+.vent .card.off{border-left-color:var(--red);background:linear-gradient(90deg,rgba(229,72,77,.30),var(--card) 70%)}
+.vent .h{font-size:clamp(13px,14cqw,17px);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vent .nm{font-size:clamp(12px,11cqw,14px);color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.vent .vv{display:grid;grid-template-columns:1fr 1fr;column-gap:6px}
+.vent .n{font-size:clamp(15px,19cqw,28px);font-weight:800;line-height:1.1;white-space:nowrap}
+.vent .t{font-size:clamp(10px,9.5cqw,13px);overflow:hidden;text-overflow:ellipsis;color:var(--mut);white-space:nowrap}
+.vent .off .st{color:var(--red);font-weight:800}
+.mini .dual{container-type:inline-size}
+.mini .dg{display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:10px;row-gap:6px}
+@container (max-width:230px){.mini .dg{grid-template-columns:1fr}}
+.mini .dual .n{font-size:clamp(20px,15cqw,34px)}
+.mini .dual .n span{font-size:clamp(12px,7.5cqw,17px)}
 .msg{padding:14px 22px;font-size:20px;font-weight:600;color:var(--amb);margin-bottom:10px}
 #err{display:none;position:absolute;top:0;left:0;right:0;bottom:0;place-items:center;font-size:28px;color:var(--mut)}
 /* MOBIL: på telefon (eller ?mobil=1) stables kortene og siden kan scrolles */
@@ -100,15 +107,13 @@ html.m .job{gap:12px;padding:10px 14px;margin-bottom:6px}
 html.m .pd{width:14px;height:14px}
 html.m .grp{font-size:15px;margin:10px 0 6px}
 html.m .grp .c,html.m .none,html.m .more{font-size:13px}
-html.m .vent{grid-template-columns:1fr;gap:10px}
-html.m .vent .card{padding:12px 14px}
-html.m .vent .h{font-size:14px}
-html.m .vent .n{font-size:26px}
-html.m .vent .n span{font-size:15px}
+html.m .vent{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.m .vent .h{font-size:15px}
+html.m .vent .n{font-size:24px}html.m .vent .h{font-size:15px}html.m .vent .t{font-size:12px}
 html.m .vent .t{font-size:12px}
 html.m .msg{padding:12px 14px;font-size:15px}
 html.m #err{position:fixed;font-size:18px}
-@media (min-width:700px){html.m .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}html.m .main{display:grid;grid-template-columns:1fr 1fr}html.m .vent{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:700px){html.m .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}html.m .main{display:grid;grid-template-columns:1fr 1fr}html.m .vent{grid-template-columns:repeat(4,minmax(0,1fr))}html.m .mini .dual .n{font-size:24px}}
 </style>
 </head>
 <body>
@@ -143,7 +148,7 @@ const fit=()=>{if(MOB)return;const st=$('stage');const ar=innerWidth/Math.max(in
   const k=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${k})`};
 addEventListener('resize',fit);fit();
 const pc=p=>p==='A'||p==='Høy'?'var(--red)':p==='B'||p==='Middels'?'var(--amb)':p==='C'?'var(--blu)':'var(--mut)';
-const PAGE_VERSION='8';
+const PAGE_VERSION='9';
 // Live klokke (norsk tid uansett hvilken tidssone TV-en står i)
 const CF=new Intl.DateTimeFormat('nb-NO',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 const tick=()=>{const p={};CF.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
@@ -165,11 +170,13 @@ function render(d){
     [nz(d.open_total,'–'),'Åpne oppgaver','Ny, tildelt, under behandling','var(--mut)']];
   $('kpis').innerHTML=k.map(([v,l,s,c])=>`<div class="card kpi"><div class="v" style="color:${c}">${E(v)}</div><div class="l">${E(l)}</div><div class="s">${E(s)}</div></div>`).join('');
   $('alarms').innerHTML=al.length?al.slice(0,3).map(a=>`<div class="card alarm"><div class="dot" style="background:${pc(a.prio)}">${E(a.prio)}</div><div style="min-width:0"><div class="at">${E(a.text)}</div><div class="am">${E(a.site)} · siden ${E(a.since)} · <span style="color:${a.ack?'inherit':'var(--amb)'}">${a.ack?'kvittert':'IKKE KVITTERT'}</span></div></div></div>`).join('')+(al.length>3?`<p class="more">+ ${al.length-3} flere alarmer i Evolo</p>`:''):'<div class="card ok">Ingen aktive alarmer</div>';
-  $('mini').innerHTML=(d.kpis||[]).slice(0,4).map(x=>`<div class="card"><div class="n">${E(x.value)} <span>${E(x.unit)}</span></div><div class="t">${E(x.label)}</div></div>`).join('');
-  // Nederste linje: ventilasjon (kompakt) + trykk i varmeanlegget
-  const v=d.vent||[],pr=d.pressure;$('vent').style.display=v.length||pr?'grid':'none';
-  $('vent').innerHTML=v.map(x=>`<div class="card"><div class="h">Vent. ${E(x.id)} <span>· ${E(x.name)}</span></div><div><div class="n">${E(x.supply)}<span>°C</span></div><div class="t">Tilluft</div></div><div><div class="n">${E(x.extract)}<span>°C</span></div><div class="t">Avtrekk</div></div></div>`).join('')
-    +(pr?`<div class="card pr"><div class="h">Varmeanlegg <span>· ${E(pr.id||'')}</span></div><div><div class="n"${pr.low?' style="color:var(--red)"':''}>${E(pr.value)} <span>${E(pr.unit||'bar')}</span></div><div class="t">${E(pr.label||'Trykk')}</div></div></div>`:'');
+  // Fj.v.-temp. sekundær deler kort med trykket i varmeanlegget
+  const pr=d.pressure;
+  $('mini').innerHTML=(d.kpis||[]).slice(0,4).map((x,i)=>i===3&&pr?`<div class="card dual"><div class="dg"><div><div class="n">${E(x.value)} <span>${E(x.unit)}</span></div><div class="t">${E(x.label)}</div></div><div><div class="n"${pr.low?' style="color:var(--red)"':''}>${E(pr.value)} <span>${E(pr.unit||'bar')}</span></div><div class="t">${E(pr.label||'Trykk')}</div></div></div></div>`:`<div class="card"><div class="n">${E(x.value)} <span>${E(x.unit)}</span></div><div class="t">${E(x.label)}</div></div>`).join('');
+  // Nederste linje: alle ventilasjonsanlegg, grønn = i drift, rød = stopp
+  const v=d.vent||[];$('vent').style.display=v.length?'grid':'none';$('vent').style.setProperty('--vn',Math.max(v.length,1));
+  $('vent').innerHTML=v.map(x=>{const c=x.on===true?'on':x.on===false?'off':'';
+    return `<div class="card ${c}"><div class="h">${E(x.id)}${x.on===false?' <span class="st">STOPP</span>':''}</div><div class="nm">${E(x.name)}</div><div class="vv"><div><div class="n">${E(x.supply)}</div><div class="t">Tilluft</div></div><div><div class="n">${E(x.extract)}</div><div class="t">Avtrekk</div></div></div></div>`}).join('');
   $('msg').innerHTML=d.message?`<div class="card msg">${E(d.message)}</div>`:'';
   const row=x=>`<div class="card job"><div class="pd" style="background:${pc(x.prio)}"></div><div style="min-width:0"><div class="jt">${E(x.title)}</div><div class="jm">${E(x.building)}  ·  ${E(x.responsible)}  ·  ${E(x.state)}</div></div></div>`;
   const groups=[['Ikke utført fra i går',d.jobs_yesterday,'var(--red)'],['I dag',d.jobs_today,'var(--ink)'],['I morgen',d.jobs_tomorrow,'var(--mut)']];
