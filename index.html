@@ -16,7 +16,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,Calibri,Arial,sans-serif;overflow:hidden}
 /* 1600x900 design canvas scaled to fit */
-#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;padding:44px 60px;display:grid;grid-template-rows:auto auto 1fr auto;gap:26px}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;padding:36px 60px;display:grid;grid-template-rows:auto auto 1fr auto;gap:20px}
 header{display:flex;justify-content:space-between;align-items:flex-start}
 h1{margin:0;font-size:56px;line-height:1.05;font-weight:800}
 .sub{color:var(--mut);font-size:24px;margin-top:8px}
@@ -26,12 +26,12 @@ h1{margin:0;font-size:56px;line-height:1.05;font-weight:800}
 .upd{font-size:22px;color:var(--mut);text-align:right;margin-top:6px}
 .upd b{color:var(--ink)}
 .stale{display:none;margin-top:8px;font-size:18px;color:var(--amb);font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .card{background:var(--card);border-radius:16px}
-.kpi{padding:20px 26px;display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:center}
-.kpi .v{font-size:76px;font-weight:800;line-height:1}
-.kpi .l{font-size:22px;font-weight:700;line-height:1.2}
-.kpi .s{grid-column:1/-1;color:var(--mut);font-size:17px;margin-top:10px}
+.kpi{padding:10px 20px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+.kpi .v{font-size:48px;font-weight:800;line-height:1;grid-row:span 2}
+.kpi .l{font-size:19px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .s{color:var(--mut);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .main{display:grid;grid-template-columns:var(--lw,600px) 1fr;gap:40px;min-height:0}
 h2{margin:0 0 14px;font-size:30px;font-weight:700}
 .col{display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -45,7 +45,7 @@ h2{margin:0 0 14px;font-size:30px;font-weight:700}
 .mini .n{font-size:42px;font-weight:800;line-height:1.1;white-space:nowrap}
 .mini .n span{font-size:22px;color:var(--mut);font-weight:600}
 .mini .t{font-size:16px;color:var(--mut)}
-.job{display:flex;gap:18px;align-items:center;padding:8px 22px;margin-bottom:8px}
+.job{display:flex;gap:18px;align-items:center;padding:7px 22px;margin-bottom:7px}
 .pd{flex:none;width:18px;height:18px;border-radius:50%}
 .td{border-radius:4px}
 .jt{font-size:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -86,10 +86,10 @@ html.m .upd{font-size:12px;margin-top:2px;white-space:nowrap}
 html.m .stale{font-size:14px}
 html.m .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 html.m .card{border-radius:12px}
-html.m .kpi{padding:12px 14px;grid-template-columns:1fr;row-gap:4px}
-html.m .kpi .v{font-size:40px}
-html.m .kpi .l{font-size:15px}
-html.m .kpi .s{font-size:13px;margin-top:2px}
+html.m .kpi{padding:10px 12px;column-gap:10px}
+html.m .kpi .v{font-size:32px}
+html.m .kpi .l{font-size:14px;white-space:normal}
+html.m .kpi .s{font-size:12px;white-space:normal}
 html.m .main{display:flex;flex-direction:column;gap:18px}
 html.m .col{overflow:visible}
 html.m h2{font-size:20px;margin-bottom:10px}
@@ -148,13 +148,15 @@ const fit=()=>{if(MOB)return;const st=$('stage');const ar=innerWidth/Math.max(in
   const k=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${k})`};
 addEventListener('resize',fit);fit();
 const pc=p=>p==='A'||p==='Høy'?'var(--red)':p==='B'||p==='Middels'?'var(--amb)':p==='C'?'var(--blu)':'var(--mut)';
-const PAGE_VERSION='9';
+const PAGE_VERSION='10';
 // Live klokke (norsk tid uansett hvilken tidssone TV-en står i)
 const CF=new Intl.DateTimeFormat('nb-NO',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 const tick=()=>{const p={};CF.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
   $('clk').innerHTML=`${p.hour}:${p.minute}<span>${p.second}</span>`;setTimeout(tick,1000-Date.now()%1000+20)};
 tick();
+let last=null;
 function render(d){
+  last=d;
   // Ny versjon av tavla publisert? Last siden på nytt (uten mellomlager)
   if(d.page_version&&d.page_version!==PAGE_VERSION){q.set('v',d.page_version);location.replace(location.pathname+'?'+q);return}
   $('err').style.display='none';
@@ -165,8 +167,8 @@ function render(d){
   const al=d.alarms||[],un=al.filter(a=>!a.ack).length,hasA=al.some(a=>a.prio==='A');
   const k=[
     [al.length,'Aktive alarmer',al.length?(un?un+' ikke kvittert':'Alle kvittert'):'Alt normalt',al.length?(hasA?'var(--red)':'var(--amb)'):'var(--grn)'],
-    [(d.jobs_today||[]).length,'Jobber med frist i dag',((d.jobs_yesterday||[]).length?(d.jobs_yesterday.length+' ikke utført fra i går'):'Fra LAFT'),(d.jobs_yesterday||[]).length?'var(--red)':'var(--blu)'],
-    [nz(d.new_last_24h,0),'Nye oppgaver siste døgn','Fra LAFT','var(--blu)'],
+    [(d.jobs_today||[]).length,'Frist i dag',((d.jobs_yesterday||[]).length?(d.jobs_yesterday.length+' ikke utført fra i går'):'Fra LAFT'),(d.jobs_yesterday||[]).length?'var(--red)':'var(--blu)'],
+    [nz(d.new_last_24h,0),'Nye siste døgn','Fra LAFT','var(--blu)'],
     [nz(d.open_total,'–'),'Åpne oppgaver','Ny, tildelt, under behandling','var(--mut)']];
   $('kpis').innerHTML=k.map(([v,l,s,c])=>`<div class="card kpi"><div class="v" style="color:${c}">${E(v)}</div><div class="l">${E(l)}</div><div class="s">${E(s)}</div></div>`).join('');
   $('alarms').innerHTML=al.length?al.slice(0,3).map(a=>`<div class="card alarm"><div class="dot" style="background:${pc(a.prio)}">${E(a.prio)}</div><div style="min-width:0"><div class="at">${E(a.text)}</div><div class="am">${E(a.site)} · siden ${E(a.since)} · <span style="color:${a.ack?'inherit':'var(--amb)'}">${a.ack?'kvittert':'IKKE KVITTERT'}</span></div></div></div>`).join('')+(al.length>3?`<p class="more">+ ${al.length-3} flere alarmer i Evolo</p>`:''):'<div class="card ok">Ingen aktive alarmer</div>';
@@ -180,20 +182,24 @@ function render(d){
   $('msg').innerHTML=d.message?`<div class="card msg">${E(d.message)}</div>`:'';
   const row=x=>`<div class="card job"><div class="pd" style="background:${pc(x.prio)}"></div><div style="min-width:0"><div class="jt">${E(x.title)}</div><div class="jm">${E(x.building)}  ·  ${E(x.responsible)}  ·  ${E(x.state)}</div></div></div>`;
   const groups=[['Ikke utført fra i går',d.jobs_yesterday,'var(--red)'],['I dag',d.jobs_today,'var(--ink)'],['I morgen',d.jobs_tomorrow,'var(--mut)']];
-  const sh=parseInt($('stage').style.height)||900;let left=MOB?99:(sh>=1150?8:sh>=1000?6:4)-(d.message?1:0);
-  // To do: åpne LAFT-oppgaver der teksten starter med «To do:» (uavhengig av frist)
+  // Fyll Jobber-kolonnen med så mange rader som får plass (måles etter tegning)
   const todo=d.todo||[];
-  const tshow=todo.slice(0,Math.max(0,Math.min(todo.length,MOB?99:Math.max(1,Math.floor((left-2)/2)))));if(todo.length&&!MOB)left-=tshow.length+2;
   const trow=x=>row(x).replace('class="pd"','class="pd td"');
-  const thtml=todo.length?`<div class="grp"><span style="color:var(--amb)">To do</span><span class="c">${todo.length}</span></div>`+tshow.map(trow).join('')+(todo.length>tshow.length?`<p class="more">+ ${todo.length-tshow.length} flere to do i LAFT</p>`:''):'';
-  $('jobs').innerHTML=thtml+groups.map(([t,l,c])=>{l=l||[];const show=l.slice(0,Math.max(0,Math.min(l.length,left)));left-=show.length;
-    return `<div class="grp"><span style="color:${c}">${E(t)}</span><span class="c">${l.length}</span></div>`+(l.length?show.map(row).join('')+(l.length>show.length?`<p class="more">+ ${l.length-show.length} flere i LAFT</p>`:''):'<p class="none">Ingen</p>')}).join('');
+  const build=cap=>{let left=cap;
+    const tshow=todo.slice(0,Math.max(0,Math.min(todo.length,MOB?99:Math.max(1,Math.floor((left-2)/2)))));if(todo.length&&!MOB)left-=tshow.length+2;
+    const thtml=todo.length?`<div class="grp"><span style="color:var(--amb)">To do</span><span class="c">${todo.length}</span></div>`+tshow.map(trow).join('')+(todo.length>tshow.length?`<p class="more">+ ${todo.length-tshow.length} flere to do i LAFT</p>`:''):'';
+    return thtml+groups.map(([t,l,c])=>{l=l||[];const show=l.slice(0,Math.max(0,Math.min(l.length,left)));left-=show.length;
+    return `<div class="grp"><span style="color:${c}">${E(t)}</span><span class="c">${l.length}</span></div>`+(l.length?show.map(row).join('')+(l.length>show.length?`<p class="more">+ ${l.length-show.length} flere i LAFT</p>`:''):'<p class="none">Ingen</p>')}).join('')};
+  const col=$('jobs').parentElement;let cap=MOB?99:30;$('jobs').innerHTML=build(cap);
+  while(!MOB&&cap>0&&col.scrollHeight>col.clientHeight+1){cap--;$('jobs').innerHTML=build(cap)}
 }
 async function load(){
   try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;render(await r.json())}
   catch(e){if(!$('upd').textContent||$('upd').textContent==='–'){$('err').style.display='grid';$('err').textContent='Fant ikke data – prøver igjen om litt'}}
 }
 load();setInterval(load,5*60*1000);
+// Mål på nytt når skrift er lastet eller vinduet endres
+document.fonts&&document.fonts.ready.then(()=>last&&render(last));addEventListener('resize',()=>last&&render(last));
 }
 </script>
 </body>
