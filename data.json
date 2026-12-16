@@ -1,6 +1,6 @@
 {
- "updated": "18:04",
- "date_label": "Tirsdag 15. desember 2026",
+ "updated": "06:04",
+ "date_label": "Onsdag 16. desember 2026",
  "alarms": [
   {
    "prio": "A",
@@ -12,8 +12,8 @@
  ],
  "jobs_today": [
   {
-   "building": "S1 Høyblokk",
-   "title": "Bytte shunt for row-kjøler",
+   "building": "Fellesarealer",
+   "title": "Funksjonskontroll røykluker og trykksettingsvifter",
    "responsible": "Robert Relling",
    "prio": "Høy",
    "state": "Tildelt"
@@ -27,57 +27,65 @@
   }
  ],
  "new_last_24h": 3,
- "open_total": 72,
+ "open_total": 73,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "9,9",
+   "value": "5,5",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "90",
+   "value": "97",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "36",
+   "value": "49",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "40,5",
+   "value": "40,7",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-15T18:04:00+01:00",
+ "updated_iso": "2026-12-16T06:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "19,9",
-   "extract": "19,3"
+   "supply": "19,8",
+   "extract": "20,4"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,1",
-   "extract": "20,1"
+   "supply": "21,4",
+   "extract": "21,7"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "20,7",
-   "extract": "21,7"
+   "supply": "21,8",
+   "extract": "21,2"
   }
  ],
  "page_version": "7",
- "jobs_yesterday": [],
+ "jobs_yesterday": [
+  {
+   "building": "S1 Høyblokk",
+   "title": "Bytte shunt for row-kjøler",
+   "responsible": "Robert Relling",
+   "prio": "Høy",
+   "state": "Tildelt"
+  }
+ ],
  "jobs_tomorrow": [
   {
-   "building": "Fellesarealer",
-   "title": "Funksjonskontroll røykluker og trykksettingsvifter",
-   "responsible": "Robert Relling",
+   "building": "S1 Høyblokk",
+   "title": "Funksjonstest av røykluker på lavblokk (vest og øst)",
+   "responsible": "Kai Rune Gjervik",
    "prio": "Høy",
    "state": "Tildelt"
   }
