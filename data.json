@@ -1,5 +1,5 @@
 {
- "updated": "12:16",
+ "updated": "12:21",
  "date_label": "Onsdag 16. desember 2026",
  "alarms": [
   {
@@ -26,37 +26,37 @@
    "state": "Tildelt"
   }
  ],
- "new_last_24h": 4,
+ "new_last_24h": 3,
  "open_total": 74,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "8,0",
+   "value": "7,7",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "140",
+   "value": "161",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "72",
+   "value": "73",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "40,9",
+   "value": "41,3",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-16T12:16:00+01:00",
+ "updated_iso": "2026-12-16T12:21:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "21,3",
-   "extract": "22,5",
+   "supply": "20,6",
+   "extract": "22,4",
    "on": true
   },
   {
@@ -69,7 +69,7 @@
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "20,8",
+   "supply": "21,0",
    "extract": "21,8",
    "on": true
   },
@@ -83,22 +83,22 @@
   {
    "id": "3601.006",
    "name": "Bibliotek",
-   "supply": "20,2",
+   "supply": "20,3",
    "extract": "21,4",
    "on": true
   },
   {
    "id": "3601.008",
    "name": "Div. møterom",
-   "supply": "20,8",
-   "extract": "21,3",
+   "supply": "21,1",
+   "extract": "21,4",
    "on": true
   },
   {
    "id": "3601.010",
    "name": "Kantine",
-   "supply": "22,4",
-   "extract": "24,4",
+   "supply": "22,6",
+   "extract": "24,3",
    "on": true
   }
  ],
