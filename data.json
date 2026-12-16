@@ -1,5 +1,5 @@
 {
- "updated": "10:04",
+ "updated": "11:05",
  "date_label": "Onsdag 16. desember 2026",
  "alarms": [
   {
@@ -19,13 +19,6 @@
    "state": "Tildelt"
   },
   {
-   "building": "S1 Høyblokk",
-   "title": "Kjøre opp 2 vanndunker fra lager 1U til resepsjon",
-   "responsible": "Tom Erik Barstad",
-   "prio": "Lav",
-   "state": "Tildelt"
-  },
-  {
    "building": "S2 Lavblokk",
    "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
    "responsible": "Geir Palmar Godø",
@@ -38,44 +31,44 @@
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "6,5",
+   "value": "7,3",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "168",
+   "value": "148",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "77",
+   "value": "69",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "41,9",
+   "value": "41,5",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-16T10:04:00+01:00",
+ "updated_iso": "2026-12-16T11:05:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "21,3",
-   "extract": "22,4"
+   "supply": "20,7",
+   "extract": "22,3"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,0",
+   "supply": "20,1",
    "extract": "22,5"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "21,2",
-   "extract": "21,8"
+   "supply": "20,9",
+   "extract": "21,9"
   }
  ],
  "page_version": "7",
@@ -94,6 +87,13 @@
    "title": "Funksjonstest av røykluker på lavblokk (vest og øst)",
    "responsible": "Kai Rune Gjervik",
    "prio": "Høy",
+   "state": "Tildelt"
+  },
+  {
+   "building": "S1 Høyblokk",
+   "title": "Innkjøp av maling og leca-kuler",
+   "responsible": "Tom Erik Barstad",
+   "prio": "",
    "state": "Tildelt"
   }
  ],
