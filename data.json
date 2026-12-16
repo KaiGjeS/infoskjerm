@@ -1,5 +1,5 @@
 {
- "updated": "09:04",
+ "updated": "10:04",
  "date_label": "Onsdag 16. desember 2026",
  "alarms": [
   {
@@ -19,6 +19,13 @@
    "state": "Tildelt"
   },
   {
+   "building": "S1 Høyblokk",
+   "title": "Kjøre opp 2 vanndunker fra lager 1U til resepsjon",
+   "responsible": "Tom Erik Barstad",
+   "prio": "Lav",
+   "state": "Tildelt"
+  },
+  {
    "building": "S2 Lavblokk",
    "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
    "responsible": "Geir Palmar Godø",
@@ -26,22 +33,22 @@
    "state": "Tildelt"
   }
  ],
- "new_last_24h": 3,
- "open_total": 73,
+ "new_last_24h": 4,
+ "open_total": 74,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "5,0",
+   "value": "6,5",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "160",
+   "value": "168",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "97",
+   "value": "77",
    "unit": "kW"
   },
   {
@@ -50,25 +57,25 @@
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-16T09:04:00+01:00",
+ "updated_iso": "2026-12-16T10:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "20,4",
-   "extract": "22,2"
+   "supply": "21,3",
+   "extract": "22,4"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,7",
-   "extract": "22,4"
+   "supply": "21,0",
+   "extract": "22,5"
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "20,9",
-   "extract": "21,7"
+   "supply": "21,2",
+   "extract": "21,8"
   }
  ],
  "page_version": "7",
