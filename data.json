@@ -1,5 +1,5 @@
 {
- "updated": "12:04",
+ "updated": "12:14",
  "date_label": "Onsdag 16. desember 2026",
  "alarms": [
   {
@@ -36,12 +36,12 @@
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "–",
+   "value": "140",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "76",
+   "value": "72",
    "unit": "kW"
   },
   {
@@ -50,18 +50,18 @@
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-16T12:04:00+01:00",
+ "updated_iso": "2026-12-16T12:14:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "21,4",
+   "supply": "21,3",
    "extract": "22,5"
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,1",
+   "supply": "20,9",
    "extract": "22,6"
   },
   {
@@ -71,7 +71,7 @@
    "extract": "21,8"
   }
  ],
- "page_version": "7",
+ "page_version": "8",
  "jobs_yesterday": [
   {
    "building": "S1 Høyblokk",
@@ -98,5 +98,12 @@
   }
  ],
  "todo": [],
- "message": ""
+ "message": "",
+ "pressure": {
+  "id": "3200.001",
+  "label": "Trykk (RPB001)",
+  "value": "2,03",
+  "unit": "bar",
+  "low": false
+ }
 }
