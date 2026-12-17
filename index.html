@@ -39,6 +39,12 @@ h2{margin:0 0 14px;font-size:30px;font-weight:700}
 .dot{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--bg)}
 .at{font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .am{font-size:16px;color:var(--mut);margin-top:3px}
+.alarm.one{margin-bottom:10px}
+.alarm.one .at{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+.fade{animation:fd .5s ease}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pager{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:16px;margin:0 4px 12px}
+.pips{display:flex;gap:8px}.pips i{width:10px;height:10px;border-radius:50%;background:var(--mut);opacity:.4}.pips i.on{opacity:1;background:var(--ink)}
 .ok{padding:20px 24px;font-size:22px;font-weight:700;color:var(--grn);margin-bottom:12px}
 .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:auto}
 .mini .card{padding:16px 22px}
@@ -97,6 +103,7 @@ html.m .alarm{gap:12px;padding:12px 14px;margin-bottom:8px}
 html.m .dot{width:32px;height:32px;font-size:15px}
 html.m .at,html.m .jt{font-size:15px;white-space:normal}
 html.m .am,html.m .jm{font-size:13px;white-space:normal}
+html.m .pager{font-size:13px;margin-bottom:8px}
 html.m .ok{padding:14px 16px;font-size:16px;margin-bottom:8px}
 html.m .mini{gap:10px;margin-top:6px}
 html.m .mini .card{padding:12px 14px}
@@ -148,13 +155,22 @@ const fit=()=>{if(MOB)return;const st=$('stage');const ar=innerWidth/Math.max(in
   const k=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${k})`};
 addEventListener('resize',fit);fit();
 const pc=p=>p==='A'||p==='Høy'?'var(--red)':p==='B'||p==='Middels'?'var(--amb)':p==='C'?'var(--blu)':'var(--mut)';
-const PAGE_VERSION='10';
+const PAGE_VERSION='11';
 // Live klokke (norsk tid uansett hvilken tidssone TV-en står i)
 const CF=new Intl.DateTimeFormat('nb-NO',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 const tick=()=>{const p={};CF.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
   $('clk').innerHTML=`${p.hour}:${p.minute}<span>${p.second}</span>`;setTimeout(tick,1000-Date.now()%1000+20)};
 tick();
 let last=null;
+let ALS=[],AI=0;
+function showAlarm(fade){
+  const al=ALS,el=$('alarms');
+  if(!al.length){el.innerHTML='<div class="card ok">Ingen aktive alarmer</div>';return}
+  const a=al[AI],n=al.length;
+  el.innerHTML=`<div class="card alarm one${fade?' fade':''}"><div class="dot" style="background:${pc(a.prio)}">${E(a.prio)}</div><div style="min-width:0;flex:1"><div class="at">${E(a.text)}</div><div class="am">${E(a.site)} · siden ${E(a.since)} · <span style="color:${a.ack?'inherit':'var(--amb)'}">${a.ack?'kvittert':'IKKE KVITTERT'}</span></div></div></div>`+
+    (n>1?`<div class="pager"><span>Alarm ${AI+1} av ${n}</span><span class="pips">${al.map((_,i)=>`<i class="${i===AI?'on':''}"></i>`).join('')}</span></div>`:'');
+}
+setInterval(()=>{if(ALS.length>1){AI=(AI+1)%ALS.length;showAlarm(true)}},10000);
 function render(d){
   last=d;
   // Ny versjon av tavla publisert? Last siden på nytt (uten mellomlager)
@@ -171,7 +187,8 @@ function render(d){
     [nz(d.new_last_24h,0),'Nye siste døgn','Fra LAFT','var(--blu)'],
     [nz(d.open_total,'–'),'Åpne oppgaver','Ny, tildelt, under behandling','var(--mut)']];
   $('kpis').innerHTML=k.map(([v,l,s,c])=>`<div class="card kpi"><div class="v" style="color:${c}">${E(v)}</div><div class="l">${E(l)}</div><div class="s">${E(s)}</div></div>`).join('');
-  $('alarms').innerHTML=al.length?al.slice(0,3).map(a=>`<div class="card alarm"><div class="dot" style="background:${pc(a.prio)}">${E(a.prio)}</div><div style="min-width:0"><div class="at">${E(a.text)}</div><div class="am">${E(a.site)} · siden ${E(a.since)} · <span style="color:${a.ack?'inherit':'var(--amb)'}">${a.ack?'kvittert':'IKKE KVITTERT'}</span></div></div></div>`).join('')+(al.length>3?`<p class="more">+ ${al.length-3} flere alarmer i Evolo</p>`:''):'<div class="card ok">Ingen aktive alarmer</div>';
+  // Driftsstatus: én alarm av gangen, roterer hvert 10. sekund
+  ALS=al;if(AI>=al.length)AI=0;showAlarm(false);
   // Fj.v.-temp. sekundær deler kort med trykket i varmeanlegget
   const pr=d.pressure;
   $('mini').innerHTML=(d.kpis||[]).slice(0,4).map((x,i)=>i===3&&pr?`<div class="card dual"><div class="dg"><div><div class="n">${E(x.value)} <span>${E(x.unit)}</span></div><div class="t">${E(x.label)}</div></div><div><div class="n"${pr.low?' style="color:var(--red)"':''}>${E(pr.value)} <span>${E(pr.unit||'bar')}</span></div><div class="t">${E(pr.label||'Trykk')}</div></div></div></div>`:`<div class="card"><div class="n">${E(x.value)} <span>${E(x.unit)}</span></div><div class="t">${E(x.label)}</div></div>`).join('');
