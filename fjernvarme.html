@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fjernvarme i dag mot i går – Rådhusdrift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!--
+  Egen visning for øvre halvdel av høyre sone på infoskjermen.
+  Fjernvarmeforbruk per forbruker: i dag fra midnatt til siste oppdatering, mot i går til samme klokkeslett.
+  Data: fjernvarme.json (skrives av planlagt oppgave hver time).
+-->
+<style>
+:root{color-scheme:dark;--bg:#0e1a2b;--card:#172a42;--ink:#fff;--mut:#9fb3c8;--red:#e5484d;--amb:#f2a900;--grn:#3cb371;--blu:#5aa9e6;--bar:#2c4766}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,Calibri,Arial,sans-serif;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;transform-origin:center;display:flex;flex-direction:column;padding:22px 26px;box-sizing:border-box}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{margin:0;font-size:30px;font-weight:800;line-height:1.1}
+.sub{color:var(--mut);font-size:16px;margin-top:4px}
+.tot{text-align:right;white-space:nowrap}
+.tot .v{font-size:40px;font-weight:800;line-height:1}
+.tot .v span{font-size:18px;color:var(--mut);font-weight:600;margin-left:4px}
+.tot .d{font-size:16px;color:var(--mut);margin-top:4px}
+.tot .d b{font-weight:800}
+.rows{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:12px;min-height:0}
+.r{display:grid;grid-template-columns:200px 1fr 70px 78px;gap:12px;align-items:center;padding:3px 10px;border-radius:8px}
+.r.up{background:rgba(229,72,77,.16)}.r.dn{background:rgba(90,169,230,.14)}
+.nm{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{color:var(--mut);font-weight:600;font-size:13px;margin-right:6px}
+.bw{position:relative;height:14px}
+.bw .t{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--blu)}
+.bw .y{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:2px;background:var(--ink);opacity:.85}
+.kw{font-size:17px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.pc{font-size:17px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.leg{display:flex;gap:18px;color:var(--mut);font-size:13px;margin-top:8px;align-items:center}
+.leg i{display:inline-block;vertical-align:-2px;margin-right:6px}
+#err{display:none;position:absolute;inset:0;place-items:center;color:var(--mut);font-size:20px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="hd">
+    <div><h1>Fjernvarme i dag</h1><div class="sub" id="sub">Mot i går til samme tid</div></div>
+    <div class="tot"><div class="v" id="tv">–</div><div class="d" id="td"></div></div>
+  </div>
+  <div class="rows" id="rows"></div>
+  <div class="leg">
+    <span><i style="width:16px;height:10px;border-radius:3px;background:var(--blu)"></i>I dag</span>
+    <span><i style="width:3px;height:14px;background:var(--ink)"></i>I går samme tid</span>
+    <span><i style="width:12px;height:12px;border-radius:3px;background:rgba(229,72,77,.5)"></i>Over 20 % mer</span>
+    <span><i style="width:12px;height:12px;border-radius:3px;background:rgba(90,169,230,.45)"></i>Over 20 % mindre</span>
+    <span style="margin-left:auto" id="upd"></span>
+  </div>
+</div>
+<div id="err"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PAGE_VERSION='1';
+const q=new URLSearchParams(location.search);
+// Skaler en fast tegneflate inn i det rommet sonen gir (bredde/høyde-forhold tilpasses)
+const st=$('stage');
+const fit=()=>{const ar=innerWidth/innerHeight,W=800,H=Math.max(380,Math.round(W/ar));
+  st.style.width=W+'px';st.style.height=H+'px';
+  const k=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${k})`};
+addEventListener('resize',fit);fit();
+const nf=(v,dec=0)=>v===null||v===undefined||isNaN(v)?'–':Number(v).toLocaleString('nb-NO',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+// Stort avvik: minst 20 % og minst 5 kWh forskjell (små tall gir ellers falske utslag)
+const dev=(t,y)=>{const d=t-y;if(y<=0&&t<=0)return{p:null,c:''};
+  const p=y>0?d/y*100:null;const big=Math.abs(d)>=5&&(p===null||Math.abs(p)>=20);
+  return{p,c:big?(d>0?'up':'dn'):''}};
+const pct=(p,t,y)=>p===null?(t>0&&y<=0?'ny':'–'):(p>0?'+':p<0?'−':'')+nf(Math.abs(p))+' %';
+function render(d){
+  if(d.page_version&&d.page_version!==PAGE_VERSION){q.set('v',d.page_version);location.replace(location.pathname+'?'+q);return}
+  $('err').style.display='none';
+  const c=d.consumers||[];
+  const T=c.reduce((a,x)=>a+(+x.today||0),0),Y=c.reduce((a,x)=>a+(+x.yesterday||0),0);
+  const td=dev(T,Y);
+  $('sub').textContent=`Fra midnatt til kl. ${d.upto||'–'}, mot i går til samme tid`;
+  $('tv').innerHTML=`${nf(T)}<span>kWh</span>`;
+  $('td').innerHTML=`I går: ${nf(Y)} kWh · <b style="color:${td.c==='up'?'var(--red)':td.c==='dn'?'var(--blu)':'var(--ink)'}">${pct(td.p,T,Y)}</b>`;
+  const mx=Math.max(1,...c.map(x=>Math.max(+x.today||0,+x.yesterday||0)));
+  $('rows').innerHTML=c.map(x=>{const t=+x.today||0,y=+x.yesterday||0,v=dev(t,y);
+    const col=v.c==='up'?'var(--red)':v.c==='dn'?'var(--blu)':'var(--mut)';
+    return `<div class="r ${v.c}"><div class="nm"><small>${E(x.id)}</small>${E(x.name)}</div>
+      <div class="bw"><div class="t" style="width:${t/mx*100}%;background:${v.c==='up'?'var(--red)':'var(--blu)'}"></div><div class="y" style="left:${y/mx*100}%"></div></div>
+      <div class="kw">${nf(t)}</div><div class="pc" style="color:${col}">${pct(v.p,t,y)}</div></div>`}).join('');
+  $('upd').textContent='Oppdatert kl. '+(d.updated||'–');
+}
+async function load(){
+  try{const r=await fetch('fjernvarme.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;render(await r.json())}
+  catch(e){if(!$('rows').innerHTML){$('err').style.display='grid';$('err').textContent='Fant ikke data – prøver igjen om litt'}}
+}
+load();setInterval(load,5*60*1000);
+document.fonts&&document.fonts.ready.then(fit);
+}
+</script>
+</body>
+</html>
