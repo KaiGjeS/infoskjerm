@@ -1,5 +1,5 @@
 {
- "updated": "09:04",
+ "updated": "10:04",
  "date_label": "Torsdag 17. desember 2026",
  "alarms": [
   {
@@ -26,6 +26,13 @@
  ],
  "jobs_today": [
   {
+   "building": "S4/S6 Kremmergaarden",
+   "title": "Toalettdisp. er løs. Må ha et stjerneskrujern.",
+   "responsible": "Steinar Engeseth",
+   "prio": "Middels",
+   "state": "Tildelt"
+  },
+  {
    "building": "S2 Lavblokk",
    "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
    "responsible": "Geir Palmar Godø",
@@ -40,79 +47,79 @@
    "state": "Tildelt"
   }
  ],
- "new_last_24h": 2,
- "open_total": 72,
+ "new_last_24h": 3,
+ "open_total": 74,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "9,2",
+   "value": "9,4",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "135",
+   "value": "155",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "74",
+   "value": "71",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "41,0",
+   "value": "40,7",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-17T09:04:00+01:00",
+ "updated_iso": "2026-12-17T10:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "20,8",
-   "extract": "22,3",
+   "supply": "20,9",
+   "extract": "22,4",
    "on": true
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "20,7",
-   "extract": "22,4",
+   "supply": "20,8",
+   "extract": "22,6",
    "on": true
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
    "supply": "20,8",
-   "extract": "21,7",
+   "extract": "21,8",
    "on": true
   },
   {
    "id": "3601.004",
    "name": "Østfasade",
-   "supply": "20,7",
-   "extract": "21,7",
+   "supply": "20,9",
+   "extract": "21,9",
    "on": true
   },
   {
    "id": "3601.006",
    "name": "Bibliotek",
-   "supply": "20,0",
-   "extract": "21,0",
+   "supply": "20,2",
+   "extract": "21,1",
    "on": true
   },
   {
    "id": "3601.008",
    "name": "Div. møterom",
-   "supply": "18,9",
+   "supply": "20,8",
    "extract": "21,0",
    "on": true
   },
   {
    "id": "3601.010",
    "name": "Kantine",
-   "supply": "22,5",
-   "extract": "23,8",
+   "supply": "22,6",
+   "extract": "25,1",
    "on": true
   }
  ],
