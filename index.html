@@ -39,19 +39,28 @@ h2{margin:0 0 14px;font-size:30px;font-weight:700}
 .dot{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:var(--bg)}
 .at{font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .am{font-size:16px;color:var(--mut);margin-top:3px}
-.alarm.one{margin-bottom:10px}
+.alarm.one{margin-bottom:12px}
 .alarm.one .at{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
 .fade{animation:fd .5s ease}
 @keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .pager{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:16px;margin:0 4px 12px}
 .pips{display:flex;gap:8px}.pips i{width:10px;height:10px;border-radius:50%;background:var(--mut);opacity:.4}.pips i.on{opacity:1;background:var(--ink)}
+.ins{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.ins .hd{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;font-weight:700;margin:0 4px 6px}
+.ins .hd span{color:var(--mut);font-size:15px;font-weight:600}
+.fi{flex:0 1 auto;box-sizing:border-box;padding:10px 16px;border-left:5px solid var(--amb);min-height:0;overflow:hidden;margin-bottom:12px}
+.fi .fs{font-size:14px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.fi .ft{font-size:18px;font-weight:700;line-height:1.25;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fi .fc{font-size:15px;color:var(--mut);line-height:1.3;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.h2p{display:flex;justify-content:space-between;align-items:center}
+.h2p #apg{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:16px;font-weight:600}
 .ok{padding:20px 24px;font-size:22px;font-weight:700;color:var(--grn);margin-bottom:12px}
-.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:auto}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto}
 .mini .card{container-type:inline-size;min-width:0}
-.mini .card{padding:14px 18px}
-.mini .n{font-size:clamp(24px,21cqw,38px);font-weight:800;line-height:1.1;white-space:nowrap}
+.mini .card{padding:9px 14px}
+.mini .n{font-size:clamp(22px,18cqw,32px);font-weight:800;line-height:1.1;white-space:nowrap}
 .mini .n span{font-size:clamp(13px,10cqw,19px);color:var(--mut);font-weight:600}
-.mini .t{font-size:15px;color:var(--mut);line-height:1.25;margin-top:2px}
+.mini .t{font-size:14px;color:var(--mut);line-height:1.2;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .job{display:flex;gap:18px;align-items:center;padding:7px 22px;margin-bottom:7px}
 .pd{flex:none;width:18px;height:18px;border-radius:50%}
 .td{border-radius:4px}
@@ -105,6 +114,7 @@ html.m .dot{width:32px;height:32px;font-size:15px}
 html.m .at,html.m .jt{font-size:15px;white-space:normal}
 html.m .am,html.m .jm{font-size:13px;white-space:normal}
 html.m .pager{font-size:13px;margin-bottom:8px}
+html.m .ins{flex:none;margin-bottom:8px}html.m .ins .hd{font-size:15px}html.m .fi .ft{font-size:15px}html.m .fi .fc,html.m .fi .fs{font-size:12px}
 html.m .ok{padding:14px 16px;font-size:16px;margin-bottom:8px}
 html.m .mini{gap:10px;margin-top:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
 html.m .mini .card{padding:12px 14px}
@@ -132,7 +142,7 @@ html.m #err{position:fixed;font-size:18px}
   </header>
   <section class="kpis" id="kpis"></section>
   <section class="main">
-    <div class="col"><h2>Driftsstatus</h2><div id="alarms"></div><div class="mini" id="mini"></div></div>
+    <div class="col"><h2 class="h2p">Driftsstatus<span id="apg"></span></h2><div id="alarms"></div><div id="ins"></div><div class="mini" id="mini"></div></div>
     <div class="col"><h2>Jobber</h2><div id="msg"></div><div id="jobs"></div>
     </div>
   </section>
@@ -156,7 +166,7 @@ const fit=()=>{if(MOB)return;const st=$('stage');const ar=innerWidth/Math.max(in
   const k=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${k})`};
 addEventListener('resize',fit);fit();
 const pc=p=>p==='A'||p==='Høy'?'var(--red)':p==='B'||p==='Middels'?'var(--amb)':p==='C'?'var(--blu)':'var(--mut)';
-const PAGE_VERSION='12';
+const PAGE_VERSION='13';
 // Live klokke (norsk tid uansett hvilken tidssone TV-en står i)
 const CF=new Intl.DateTimeFormat('nb-NO',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 const tick=()=>{const p={};CF.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
@@ -164,6 +174,21 @@ const tick=()=>{const p={};CF.formatToParts(new Date()).forEach(x=>p[x.type]=x.v
 tick();
 let last=null;
 let ALS=[],AI=0;
+// Dagens innsikt fra Evolo: ett funn av gangen, roterer hvert 12. sekund (insights.json)
+let INS=null,II=0;
+function showIns(fade){
+  const el=$('ins');const f=(INS&&INS.findings)||[];
+  if(!f.length){el.className='';el.innerHTML='';return}
+  el.className='ins';if(II>=f.length)II=0;const x=f[II],c=x.severity==='critical'?'var(--red)':x.severity==='warning'?'var(--amb)':'var(--blu)';
+  el.innerHTML=`<div class="hd">Dagens innsikt – bør følges opp<span>${f.length>1?(II+1)+' av '+f.length:''}</span></div>
+    <div class="card fi${fade?' fade':''}" style="border-left-color:${c}"><div class="fs">${E(x.system)}${x.since?' · siden '+E(x.since):''}</div><div class="ft">${E(x.title)}</div>${x.check?`<div class="fc">→ ${E(x.check)}</div>`:''}</div>`;
+  // For lite plass: vis anbefalingen på én linje, og skjul den om det fortsatt ikke får plass
+  const fi=el.querySelector('.fi'),fc=el.querySelector('.fc');
+  if(fc&&fi.scrollHeight>fi.clientHeight+1){fc.style.webkitLineClamp='1';if(fi.scrollHeight>fi.clientHeight+1)fc.style.display='none'}
+}
+async function loadIns(){try{const r=await fetch('insights.json?t='+Date.now(),{cache:'no-store'});if(r.ok){INS=await r.json();showIns(false)}}catch(e){}}
+loadIns();setInterval(loadIns,5*60*1000);
+setInterval(()=>{const n=((INS&&INS.findings)||[]).length;if(n>1){II=(II+1)%n;showIns(true)}},12000);
 // Spotpris NO3 fra hvakosterstrommen.no (eks. mva), oppdateres hvert kvarter
 let SP={day:'',list:null};
 const DF=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -171,7 +196,7 @@ const ore=v=>(Math.round(v*1000)/10).toFixed(1).replace('.',',');
 function spotCell(){
   const L=SP.list,now=Date.now();let cur=null,avg=null;
   if(L&&L.length){cur=L.find(x=>Date.parse(x.time_start)<=now&&now<Date.parse(x.time_end));avg=L.reduce((a,x)=>a+x.NOK_per_kWh,0)/L.length}
-  return `<div class="card" id="spot"><div class="n">${cur?ore(cur.NOK_per_kWh):'–'} <span>øre/kWh</span></div><div class="t">Spotpris NO3 nå${avg!==null?' · snitt i dag '+ore(avg):''}</div></div>`}
+  return `<div class="card" id="spot"><div class="n">${cur?ore(cur.NOK_per_kWh):'–'} <span>øre/kWh</span></div><div class="t">Spotpris NO3${avg!==null?' (snitt '+ore(avg)+')':''}</div></div>`}
 async function loadSpot(){
   const day=DF.format(new Date());
   if(SP.day!==day){try{const [y,m,dd]=day.split('-');
@@ -182,10 +207,11 @@ async function loadSpot(){
 loadSpot();setInterval(loadSpot,15*60*1000);
 function showAlarm(fade){
   const al=ALS,el=$('alarms');
-  if(!al.length){el.innerHTML='<div class="card ok">Ingen aktive alarmer</div>';return}
+  if(!al.length){el.innerHTML='<div class="card ok">Ingen aktive alarmer</div>';$('apg').innerHTML='';return}
   const a=al[AI],n=al.length;
   el.innerHTML=`<div class="card alarm one${fade?' fade':''}"><div class="dot" style="background:${pc(a.prio)}">${E(a.prio)}</div><div style="min-width:0;flex:1"><div class="at">${E(a.text)}</div><div class="am">${E(a.site)} · siden ${E(a.since)} · <span style="color:${a.ack?'inherit':'var(--amb)'}">${a.ack?'kvittert':'IKKE KVITTERT'}</span></div></div></div>`+
-    (n>1?`<div class="pager"><span>Alarm ${AI+1} av ${n}</span><span class="pips">${al.map((_,i)=>`<i class="${i===AI?'on':''}"></i>`).join('')}</span></div>`:'');
+'';
+  $('apg').innerHTML=n>1?`<span>Alarm ${AI+1} av ${n}</span><span class="pips">${al.map((_,i)=>`<i class="${i===AI?'on':''}"></i>`).join('')}</span>`:'';
 }
 setInterval(()=>{if(ALS.length>1){AI=(AI+1)%ALS.length;showAlarm(true)}},10000);
 function render(d){
@@ -212,6 +238,7 @@ function render(d){
   const kc=x=>x?cell(x.value,x.unit,x.label):'';
   $('mini').innerHTML=kc(kp[0])+kc(kp[1])+spotCell()+kc(kp[2])+kc(kp[3])+
     (pr?cell(pr.value,pr.unit||'bar',pr.label||'Trykk varmeanlegg',pr.low?' style="color:var(--red)"':''):'');
+  showIns(false);
   // Nederste linje: alle ventilasjonsanlegg, grønn = i drift, rød = stopp
   const v=d.vent||[];$('vent').style.display=v.length?'grid':'none';$('vent').style.setProperty('--vn',Math.max(v.length,1));
   $('vent').innerHTML=v.map(x=>{const c=x.on===true?'on':x.on===false?'off':'';
@@ -236,7 +263,7 @@ async function load(){
 }
 load();setInterval(load,5*60*1000);
 // Mål på nytt når skrift er lastet eller vinduet endres
-document.fonts&&document.fonts.ready.then(()=>last&&render(last));addEventListener('resize',()=>last&&render(last));
+document.fonts&&document.fonts.ready.then(()=>{last&&render(last);showIns(false)});addEventListener('resize',()=>last&&render(last));
 }
 </script>
 </body>
