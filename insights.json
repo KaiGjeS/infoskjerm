@@ -1,9 +1,33 @@
 {
  "checked_at": "17.12 06:50",
  "findings": [
-  {"severity": "warning", "system": "Varme 3200.010", "title": "Varmeventilene i 3200.010 står fast på nesten 100 % både dag og natt.", "check": "Sjekk hvilken uteføler sensorvelgeren for 3200.010 peker på, og at føleren er tilkoblet og gir reell verdi.", "since": "28.11"},
-  {"severity": "warning", "system": "Varme 3700.010", "title": "Varmeventilene i 3700.010 står på 100 % uansett utetemperatur.", "check": "Sjekk uteføler-valget for 3700.010 og om føleren er tilkoblet. Sjekk også 3700.011.", "since": "06.12"},
-  {"severity": "info", "system": "Kjølesentral 3700.002", "title": "Trykkmåleren i kjølesentralen viser 0,0 bar hele døgnet.", "check": "Sjekk at trykkføleren er tilkoblet og gir signal til styringen.", "since": "23.11"},
-  {"severity": "info", "system": "Luftbehandling 3601.003", "title": "Avtrekksviften i 3601.003 går på ca. 1 200 m³/h om natta med 0 % pådrag.", "check": "Sjekk spjeld og viftestyring for avtrekket om natta, og om 1 200 m³/h er ønsket.", "since": "17.11"}
+  {
+   "severity": "warning",
+   "system": "Varme 3200.010",
+   "title": "Varmeventilene i 3200.010 står fast på nesten 100 % både dag og natt.",
+   "check": "Sjekk hvilken uteføler sensorvelgeren for 3200.010 peker på, og at føleren er tilkoblet og gir reell verdi.",
+   "since": "28.11"
+  },
+  {
+   "severity": "warning",
+   "system": "Varme 3700.010",
+   "title": "Varmeventilene i 3700.010 står på 100 % uansett utetemperatur.",
+   "check": "Sjekk uteføler-valget for 3700.010 og om føleren er tilkoblet. Sjekk også 3700.011.",
+   "since": "06.12"
+  },
+  {
+   "severity": "info",
+   "system": "Luftbehandling 3601.003",
+   "title": "Avtrekksviften i 3601.003 går på ca. 1 200 m³/h om natta med 0 % pådrag.",
+   "check": "Sjekk spjeld og viftestyring for avtrekket i 3601.003 om natta, og om 1 200 m³/h er ønsket.",
+   "since": "17.11"
+  },
+  {
+   "severity": "info",
+   "system": "Kjølesentral 3700.002",
+   "title": "Trykkmåleren i kjølesentralen viser 0,0 bar hele døgnet.",
+   "check": "Sjekk at trykkføleren er tilkoblet og gir signal til styringen.",
+   "since": "23.11"
+  }
  ]
 }
