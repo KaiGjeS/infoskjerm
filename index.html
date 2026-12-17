@@ -46,11 +46,12 @@ h2{margin:0 0 14px;font-size:30px;font-weight:700}
 .pager{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:16px;margin:0 4px 12px}
 .pips{display:flex;gap:8px}.pips i{width:10px;height:10px;border-radius:50%;background:var(--mut);opacity:.4}.pips i.on{opacity:1;background:var(--ink)}
 .ok{padding:20px 24px;font-size:22px;font-weight:700;color:var(--grn);margin-bottom:12px}
-.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:auto}
-.mini .card{padding:16px 22px}
-.mini .n{font-size:42px;font-weight:800;line-height:1.1;white-space:nowrap}
-.mini .n span{font-size:22px;color:var(--mut);font-weight:600}
-.mini .t{font-size:16px;color:var(--mut)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:auto}
+.mini .card{container-type:inline-size;min-width:0}
+.mini .card{padding:14px 18px}
+.mini .n{font-size:clamp(24px,21cqw,38px);font-weight:800;line-height:1.1;white-space:nowrap}
+.mini .n span{font-size:clamp(13px,10cqw,19px);color:var(--mut);font-weight:600}
+.mini .t{font-size:15px;color:var(--mut);line-height:1.25;margin-top:2px}
 .job{display:flex;gap:18px;align-items:center;padding:7px 22px;margin-bottom:7px}
 .pd{flex:none;width:18px;height:18px;border-radius:50%}
 .td{border-radius:4px}
@@ -105,9 +106,9 @@ html.m .at,html.m .jt{font-size:15px;white-space:normal}
 html.m .am,html.m .jm{font-size:13px;white-space:normal}
 html.m .pager{font-size:13px;margin-bottom:8px}
 html.m .ok{padding:14px 16px;font-size:16px;margin-bottom:8px}
-html.m .mini{gap:10px;margin-top:6px}
+html.m .mini{gap:10px;margin-top:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
 html.m .mini .card{padding:12px 14px}
-html.m .mini .n{font-size:26px}
+html.m .mini .n{font-size:26px}html.m .mini .n span{font-size:15px}
 html.m .mini .n span{font-size:15px}
 html.m .mini .t{font-size:13px}
 html.m .job{gap:12px;padding:10px 14px;margin-bottom:6px}
@@ -155,7 +156,7 @@ const fit=()=>{if(MOB)return;const st=$('stage');const ar=innerWidth/Math.max(in
   const k=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${k})`};
 addEventListener('resize',fit);fit();
 const pc=p=>p==='A'||p==='Høy'?'var(--red)':p==='B'||p==='Middels'?'var(--amb)':p==='C'?'var(--blu)':'var(--mut)';
-const PAGE_VERSION='11';
+const PAGE_VERSION='12';
 // Live klokke (norsk tid uansett hvilken tidssone TV-en står i)
 const CF=new Intl.DateTimeFormat('nb-NO',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 const tick=()=>{const p={};CF.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
@@ -163,6 +164,22 @@ const tick=()=>{const p={};CF.formatToParts(new Date()).forEach(x=>p[x.type]=x.v
 tick();
 let last=null;
 let ALS=[],AI=0;
+// Spotpris NO3 fra hvakosterstrommen.no (eks. mva), oppdateres hvert kvarter
+let SP={day:'',list:null};
+const DF=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit'});
+const ore=v=>(Math.round(v*1000)/10).toFixed(1).replace('.',',');
+function spotCell(){
+  const L=SP.list,now=Date.now();let cur=null,avg=null;
+  if(L&&L.length){cur=L.find(x=>Date.parse(x.time_start)<=now&&now<Date.parse(x.time_end));avg=L.reduce((a,x)=>a+x.NOK_per_kWh,0)/L.length}
+  return `<div class="card" id="spot"><div class="n">${cur?ore(cur.NOK_per_kWh):'–'} <span>øre/kWh</span></div><div class="t">Spotpris NO3 nå${avg!==null?' · snitt i dag '+ore(avg):''}</div></div>`}
+async function loadSpot(){
+  const day=DF.format(new Date());
+  if(SP.day!==day){try{const [y,m,dd]=day.split('-');
+    const r=await fetch(`https://www.hvakosterstrommen.no/api/v1/prices/${y}/${m}-${dd}_NO3.json`);if(!r.ok)throw 0;
+    SP={day,list:await r.json()}}catch(e){}}
+  const el=$('spot');if(el)el.outerHTML=spotCell();
+}
+loadSpot();setInterval(loadSpot,15*60*1000);
 function showAlarm(fade){
   const al=ALS,el=$('alarms');
   if(!al.length){el.innerHTML='<div class="card ok">Ingen aktive alarmer</div>';return}
@@ -189,9 +206,12 @@ function render(d){
   $('kpis').innerHTML=k.map(([v,l,s,c])=>`<div class="card kpi"><div class="v" style="color:${c}">${E(v)}</div><div class="l">${E(l)}</div><div class="s">${E(s)}</div></div>`).join('');
   // Driftsstatus: én alarm av gangen, roterer hvert 10. sekund
   ALS=al;if(AI>=al.length)AI=0;showAlarm(false);
-  // Fj.v.-temp. sekundær deler kort med trykket i varmeanlegget
-  const pr=d.pressure;
-  $('mini').innerHTML=(d.kpis||[]).slice(0,4).map((x,i)=>i===3&&pr?`<div class="card dual"><div class="dg"><div><div class="n">${E(x.value)} <span>${E(x.unit)}</span></div><div class="t">${E(x.label)}</div></div><div><div class="n"${pr.low?' style="color:var(--red)"':''}>${E(pr.value)} <span>${E(pr.unit||'bar')}</span></div><div class="t">${E(pr.label||'Trykk')}</div></div></div></div>`:`<div class="card"><div class="n">${E(x.value)} <span>${E(x.unit)}</span></div><div class="t">${E(x.label)}</div></div>`).join('');
+  // Seks rubrikker: fire fra data.json, trykk, og spotpris NO3 (hentes direkte av siden)
+  const pr=d.pressure,kp=d.kpis||[];
+  const cell=(v,u,l,st)=>`<div class="card"><div class="n"${st||''}>${E(v)} <span>${E(u)}</span></div><div class="t">${E(l)}</div></div>`;
+  const kc=x=>x?cell(x.value,x.unit,x.label):'';
+  $('mini').innerHTML=kc(kp[0])+kc(kp[1])+spotCell()+kc(kp[2])+kc(kp[3])+
+    (pr?cell(pr.value,pr.unit||'bar',pr.label||'Trykk varmeanlegg',pr.low?' style="color:var(--red)"':''):'');
   // Nederste linje: alle ventilasjonsanlegg, grønn = i drift, rød = stopp
   const v=d.vent||[];$('vent').style.display=v.length?'grid':'none';$('vent').style.setProperty('--vn',Math.max(v.length,1));
   $('vent').innerHTML=v.map(x=>{const c=x.on===true?'on':x.on===false?'off':'';
