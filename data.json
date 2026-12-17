@@ -1,21 +1,7 @@
 {
- "updated": "13:04",
+ "updated": "14:04",
  "date_label": "Torsdag 17. desember 2026",
  "alarms": [
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3700.005-OUA001 - Evolo GW",
-   "site": "Ålesund Rådhus",
-   "since": "16.12.2026",
-   "ack": false
-  },
-  {
-   "prio": "A",
-   "text": "Kommunikasjonsalarm +HB=3700.005-OUA001",
-   "site": "Ålesund Rådhus",
-   "since": "16.12.2026",
-   "ack": false
-  },
   {
    "prio": "A",
    "text": "Kommunikasjonsalarm +HB=4320.001-XZB001",
@@ -52,12 +38,12 @@
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "10,4",
+   "value": "10,0",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "143",
+   "value": "150",
    "unit": "kW"
   },
   {
@@ -67,30 +53,30 @@
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "40,6",
+   "value": "40,4",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-17T13:04:00+01:00",
+ "updated_iso": "2026-12-17T14:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "21,0",
-   "extract": "22,6",
+   "supply": "20,9",
+   "extract": "22,5",
    "on": true
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,1",
+   "supply": "18,7",
    "extract": "22,7",
    "on": true
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "20,7",
+   "supply": "20,8",
    "extract": "21,8",
    "on": true
   },
@@ -105,21 +91,21 @@
    "id": "3601.006",
    "name": "Bibliotek",
    "supply": "20,1",
-   "extract": "21,3",
+   "extract": "21,2",
    "on": true
   },
   {
    "id": "3601.008",
    "name": "Div. møterom",
-   "supply": "19,4",
-   "extract": "21,5",
+   "supply": "20,6",
+   "extract": "21,4",
    "on": true
   },
   {
    "id": "3601.010",
    "name": "Kantine",
-   "supply": "22,3",
-   "extract": "24,0",
+   "supply": "22,5",
+   "extract": "24,1",
    "on": true
   }
  ],
