@@ -1,6 +1,6 @@
 {
- "updated": "18:03",
- "date_label": "Torsdag 17. desember 2026",
+ "updated": "06:04",
+ "date_label": "Fredag 18. desember 2026",
  "alarms": [
   {
    "prio": "A",
@@ -12,17 +12,96 @@
  ],
  "jobs_today": [
   {
-   "building": "S4/S6 Kremmergaarden",
-   "title": "Toalettdisp. er løs. Må ha et stjerneskrujern.",
-   "responsible": "Steinar Engeseth",
-   "prio": "Middels",
-   "state": "Tildelt"
-  },
-  {
    "building": "S2 Lavblokk",
    "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
    "responsible": "Geir Palmar Godø",
    "prio": "Lav",
+   "state": "Tildelt"
+  }
+ ],
+ "new_last_24h": 2,
+ "open_total": 75,
+ "kpis": [
+  {
+   "label": "Utetemperatur",
+   "value": "11,3",
+   "unit": "°C"
+  },
+  {
+   "label": "Strøm nå (hovedtavle T5)",
+   "value": "89",
+   "unit": "kW"
+  },
+  {
+   "label": "Varmeeffekt nå",
+   "value": "24",
+   "unit": "kW"
+  },
+  {
+   "label": "Fj.v.-temp. sekundær",
+   "value": "39,1",
+   "unit": "°C"
+  }
+ ],
+ "updated_iso": "2026-12-18T06:04:00+01:00",
+ "vent": [
+  {
+   "id": "3601.001",
+   "name": "Kjernesone",
+   "supply": "20,1",
+   "extract": "18,4",
+   "on": false
+  },
+  {
+   "id": "3601.002",
+   "name": "Vestfasade",
+   "supply": "21,7",
+   "extract": "20,3",
+   "on": false
+  },
+  {
+   "id": "3601.003",
+   "name": "U01 og 1. etg",
+   "supply": "19,9",
+   "extract": "19,5",
+   "on": false
+  },
+  {
+   "id": "3601.004",
+   "name": "Østfasade",
+   "supply": "22,2",
+   "extract": "22,0",
+   "on": false
+  },
+  {
+   "id": "3601.006",
+   "name": "Bibliotek",
+   "supply": "16,7",
+   "extract": "15,0",
+   "on": false
+  },
+  {
+   "id": "3601.008",
+   "name": "Div. møterom",
+   "supply": "23,4",
+   "extract": "22,8",
+   "on": false
+  },
+  {
+   "id": "3601.010",
+   "name": "Kantine",
+   "supply": "14,5",
+   "extract": "21,9",
+   "on": false
+  }
+ ],
+ "page_version": "13",
+ "jobs_yesterday": [
+  {
+   "building": "S4/S6 Kremmergaarden",
+   "title": "Toalettdisp. er løs. Må ha et stjerneskrujern.",
+   "responsible": "Steinar Engeseth",
+   "prio": "Middels",
    "state": "Tildelt"
   },
   {
@@ -33,85 +112,22 @@
    "state": "Tildelt"
   }
  ],
- "new_last_24h": 2,
- "open_total": 74,
- "kpis": [
+ "jobs_tomorrow": [
   {
-   "label": "Utetemperatur",
-   "value": "10,1",
-   "unit": "°C"
+   "building": "S4/S6 Kremmergaarden",
+   "title": "Rengjøring av rist i renne i S/Ø - 2U.",
+   "responsible": "Tom Erik Barstad",
+   "prio": "Høy",
+   "state": "Tildelt"
   },
   {
-   "label": "Strøm nå (hovedtavle T5)",
-   "value": "93",
-   "unit": "kW"
-  },
-  {
-   "label": "Varmeeffekt nå",
-   "value": "26",
-   "unit": "kW"
-  },
-  {
-   "label": "Fj.v.-temp. sekundær",
-   "value": "40,5",
-   "unit": "°C"
+   "building": "Notenesgata 6",
+   "title": "Internkontroll av brannskiller.",
+   "responsible": "Kai Rune Gjervik",
+   "prio": "Høy",
+   "state": "Tildelt"
   }
  ],
- "updated_iso": "2026-12-17T18:03:00+01:00",
- "vent": [
-  {
-   "id": "3601.001",
-   "name": "Kjernesone",
-   "supply": "20,1",
-   "extract": "19,2",
-   "on": false
-  },
-  {
-   "id": "3601.002",
-   "name": "Vestfasade",
-   "supply": "21,1",
-   "extract": "20,0",
-   "on": false
-  },
-  {
-   "id": "3601.003",
-   "name": "U01 og 1. etg",
-   "supply": "20,5",
-   "extract": "21,4",
-   "on": false
-  },
-  {
-   "id": "3601.004",
-   "name": "Østfasade",
-   "supply": "21,9",
-   "extract": "21,3",
-   "on": false
-  },
-  {
-   "id": "3601.006",
-   "name": "Bibliotek",
-   "supply": "20,3",
-   "extract": "21,1",
-   "on": true
-  },
-  {
-   "id": "3601.008",
-   "name": "Div. møterom",
-   "supply": "19,9",
-   "extract": "21,4",
-   "on": true
-  },
-  {
-   "id": "3601.010",
-   "name": "Kantine",
-   "supply": "13,6",
-   "extract": "22,3",
-   "on": false
-  }
- ],
- "page_version": "13",
- "jobs_yesterday": [],
- "jobs_tomorrow": [],
  "todo": [],
  "message": "",
  "pressure": {
