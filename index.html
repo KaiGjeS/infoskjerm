@@ -55,7 +55,9 @@ h2{margin:0 0 14px;font-size:30px;font-weight:700}
 .h2p{display:flex;justify-content:space-between;align-items:center}
 .h2p #apg{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:16px;font-weight:600}
 .ok{padding:20px 24px;font-size:22px;font-weight:700;color:var(--grn);margin-bottom:12px}
-.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:row dense;gap:10px;margin-top:auto}
+/* Venstre kolonne: tre rubrikker i høyden (utetemp, vind, varmeeffekt); de to andre kolonnene har to */
+.mini>.card{grid-row:span 3}.mini>.card.l3{grid-column:1;grid-row:span 2;padding:6px 14px}
 .mini .card{container-type:inline-size;min-width:0}
 .mini .card{padding:9px 14px}
 .mini .n{font-size:clamp(22px,18cqw,32px);font-weight:800;line-height:1.1;white-space:nowrap}
@@ -118,6 +120,7 @@ html.m .ins{flex:none;margin-bottom:8px}html.m .ins .hd{font-size:15px}html.m .f
 html.m .ok{padding:14px 16px;font-size:16px;margin-bottom:8px}
 html.m .mini{gap:10px;margin-top:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
 html.m .mini .card{padding:12px 14px}
+html.m .mini>.card,html.m .mini>.card.l3{grid-row:auto;grid-column:auto}
 html.m .mini .n{font-size:26px}html.m .mini .n span{font-size:15px}
 html.m .mini .n span{font-size:15px}
 html.m .mini .t{font-size:13px}
@@ -166,7 +169,7 @@ const fit=()=>{if(MOB)return;const st=$('stage');const ar=innerWidth/Math.max(in
   const k=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${k})`};
 addEventListener('resize',fit);fit();
 const pc=p=>p==='A'||p==='Høy'?'var(--red)':p==='B'||p==='Middels'?'var(--amb)':p==='C'?'var(--blu)':'var(--mut)';
-const PAGE_VERSION='13';
+const PAGE_VERSION='14';
 // Live klokke (norsk tid uansett hvilken tidssone TV-en står i)
 const CF=new Intl.DateTimeFormat('nb-NO',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 const tick=()=>{const p={};CF.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
@@ -189,6 +192,12 @@ function showIns(fade){
 async function loadIns(){try{const r=await fetch('insights.json?t='+Date.now(),{cache:'no-store'});if(r.ok){INS=await r.json();showIns(false)}}catch(e){}}
 loadIns();setInterval(loadIns,5*60*1000);
 setInterval(()=>{const n=((INS&&INS.findings)||[]).length;if(n>1){II=(II+1)%n;showIns(true)}},12000);
+// Vind på sørfasaden (værstasjon fasade 2, Torg/statue) fra wind.json, skrevet av egen timesoppgave
+let WIND=null;
+const windCell=()=>{const w=WIND||{};return `<div class="card l3" id="wind"><div class="n">${E(nz(w.value,'–'))} <span>${E(w.unit||'m/s')}</span></div><div class="t">${E(w.label||'Vind sørfasade')}</div></div>`};
+async function loadWind(){try{const r=await fetch('wind.json?t='+Date.now(),{cache:'no-store'});if(r.ok)WIND=await r.json()}catch(e){}
+  const el=$('wind');if(el)el.outerHTML=windCell()}
+loadWind();setInterval(loadWind,5*60*1000);
 // Spotpris NO3 fra hvakosterstrommen.no (eks. mva), oppdateres hvert kvarter
 let SP={day:'',list:null};
 const DF=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -232,11 +241,12 @@ function render(d){
   $('kpis').innerHTML=k.map(([v,l,s,c])=>`<div class="card kpi"><div class="v" style="color:${c}">${E(v)}</div><div class="l">${E(l)}</div><div class="s">${E(s)}</div></div>`).join('');
   // Driftsstatus: én alarm av gangen, roterer hvert 10. sekund
   ALS=al;if(AI>=al.length)AI=0;showAlarm(false);
-  // Seks rubrikker: fire fra data.json, trykk, og spotpris NO3 (hentes direkte av siden)
+  // Sju rubrikker: fire fra data.json, vind (wind.json), trykk, og spotpris NO3 (hentes direkte av siden)
   const pr=d.pressure,kp=d.kpis||[];
-  const cell=(v,u,l,st)=>`<div class="card"><div class="n"${st||''}>${E(v)} <span>${E(u)}</span></div><div class="t">${E(l)}</div></div>`;
-  const kc=x=>x?cell(x.value,x.unit,x.label):'';
-  $('mini').innerHTML=kc(kp[0])+kc(kp[1])+spotCell()+kc(kp[2])+kc(kp[3])+
+  const cell=(v,u,l,st,c)=>`<div class="card${c||''}"><div class="n"${st||''}>${E(v)} <span>${E(u)}</span></div><div class="t">${E(l)}</div></div>`;
+  const kc=(x,c)=>x?cell(x.value,x.unit,x.label,'',c):'';
+  // Venstre kolonne: utetemp, vind sørfasade, varmeeffekt; resten fyller kolonne 2 og 3
+  $('mini').innerHTML=kc(kp[0],' l3')+windCell()+kc(kp[2],' l3')+kc(kp[1])+spotCell()+kc(kp[3])+
     (pr?cell(pr.value,pr.unit||'bar',pr.label||'Trykk varmeanlegg',pr.low?' style="color:var(--red)"':''):'');
   showIns(false);
   // Nederste linje: alle ventilasjonsanlegg, grønn = i drift, rød = stopp
