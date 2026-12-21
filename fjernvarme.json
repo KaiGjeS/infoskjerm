@@ -1,31 +1,31 @@
 {
- "updated": "06:10",
- "updated_iso": "2026-12-21T06:10:00+01:00",
- "upto": "06:10",
+ "updated": "07:10",
+ "updated_iso": "2026-12-21T07:10:00+01:00",
+ "upto": "07:10",
  "page_version": "1",
  "consumers": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "today": 0.3,
+   "today": 8.2,
    "yesterday": 0
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "today": 0,
+   "today": 2.2,
    "yesterday": 0
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "today": 4.3,
+   "today": 18.5,
    "yesterday": 0
   },
   {
    "id": "3601.004",
    "name": "Østfasade",
-   "today": 0,
+   "today": 1,
    "yesterday": 0
   },
   {
@@ -43,26 +43,26 @@
   {
    "id": "3200.010",
    "name": "Nordvest fasade",
-   "today": 40.2,
-   "yesterday": 35
+   "today": 54.3,
+   "yesterday": 41
   },
   {
    "id": "3200.010",
    "name": "Sørvest fasade",
-   "today": 54.3,
-   "yesterday": 48.3
+   "today": 74.5,
+   "yesterday": 56.2
   },
   {
    "id": "3200.011",
    "name": "Nordøst fasade",
-   "today": 46.2,
-   "yesterday": 37
+   "today": 60.5,
+   "yesterday": 43
   },
   {
    "id": "3200.011",
    "name": "Sørøst fasade",
-   "today": 55.3,
-   "yesterday": 51.3
+   "today": 72.5,
+   "yesterday": 59.3
   }
  ]
 }
