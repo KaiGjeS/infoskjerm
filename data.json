@@ -1,7 +1,21 @@
 {
- "updated": "07:04",
+ "updated": "08:04",
  "date_label": "Mandag 21. desember 2026",
  "alarms": [
+  {
+   "prio": "A",
+   "text": "+LB=3601.008 - Miscellaneous - Frost Protection - Status (Frostvakt aktiv)",
+   "site": "Ålesund Rådhus",
+   "since": "21.12.2026 07:45",
+   "ack": false
+  },
+  {
+   "prio": "A",
+   "text": "+LB=3601.008 - Alarms - Common - A Alarm (En eller flere kritiske alarmer på ventilasjonsanlegg)",
+   "site": "Ålesund Rådhus",
+   "since": "21.12.2026 07:45",
+   "ack": false
+  },
   {
    "prio": "A",
    "text": "Kommunikasjonsalarm +HB=4320.001-XZB001",
@@ -38,74 +52,74 @@
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "7,3",
+   "value": "6,2",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "78",
+   "value": "147",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "68",
+   "value": "114",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "41,8",
+   "value": "43,0",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-21T07:04:00+01:00",
+ "updated_iso": "2026-12-21T08:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "21,4",
-   "extract": "22,1",
+   "supply": "21,3",
+   "extract": "22,2",
    "on": true
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,5",
-   "extract": "22,3",
+   "supply": "23,2",
+   "extract": "22,4",
    "on": true
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "21,1",
-   "extract": "21,5",
+   "supply": "21,4",
+   "extract": "21,6",
    "on": true
   },
   {
    "id": "3601.004",
    "name": "Østfasade",
-   "supply": "21,3",
-   "extract": "21,2",
+   "supply": "21,5",
+   "extract": "21,4",
    "on": true
   },
   {
    "id": "3601.006",
    "name": "Bibliotek",
-   "supply": "20,0",
-   "extract": "20,4",
+   "supply": "21,2",
+   "extract": "21,0",
    "on": true
   },
   {
    "id": "3601.008",
    "name": "Div. møterom",
-   "supply": "23,0",
-   "extract": "25,2",
+   "supply": "20,0",
+   "extract": "19,1",
    "on": false
   },
   {
    "id": "3601.010",
    "name": "Kantine",
-   "supply": "21,3",
-   "extract": "23,2",
+   "supply": "20,8",
+   "extract": "23,5",
    "on": true
   }
  ],
@@ -116,7 +130,7 @@
  "message": "",
  "pressure": {
   "label": "Trykk varmeanlegg",
-  "value": "1,93",
+  "value": "2,03",
   "unit": "bar",
   "low": false
  }
