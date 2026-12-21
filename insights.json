@@ -17,17 +17,17 @@
   },
   {
    "severity": "info",
+   "system": "Kjølesentral 3700.002 (trykkmåler)",
+   "title": "Trykkmåleren i kjølesentralen viser 0,0 bar hele døgnet.",
+   "check": "Sjekk tilkobling og føler for trykkmåleren i kjølesentralen. Er den ikke i bruk, bør datapunktet merkes.",
+   "since": "23.11"
+  },
+  {
+   "severity": "info",
    "system": "Luftbehandling 3601.003",
    "title": "Avtrekksviften i 3601.003 går på ca. 1 180–1 190 m³/h om natta med 0 % pådrag.",
    "check": "Sjekk om avtrekksviften er stoppet i styringen og om spjeldet lukker tett om natta.",
    "since": "17.11"
-  },
-  {
-   "severity": "info",
-   "system": "Kjølesentral 3700.002 (trykkmåler)",
-   "title": "Trykkmåleren i kjølesentralen viser 0,0 bar hele døgnet.",
-   "check": "Sjekk tilkobling og føler for trykkmåleren i kjølesentralen.",
-   "since": "23.11"
   }
  ]
 }
