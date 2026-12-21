@@ -1,32 +1,32 @@
 {
- "checked_at": "18.12 06:45",
+ "checked_at": "19.12 06:51",
  "findings": [
   {
    "severity": "warning",
    "system": "Varme 3200.010",
    "title": "Varmeventilene i 3200.010 står på nesten 100 % både dag og natt.",
-   "check": "Sjekk hvilken utetemperaturføler som er valgt for regulatorene i 3200.010, og om føleren gir gyldig verdi.",
+   "check": "Sjekk valgt utetemperatur og sensorvalg for 3200.010 på stedet.",
    "since": "28.11"
   },
   {
    "severity": "warning",
    "system": "Varme 3700.010",
    "title": "Varmeventilene i 3700.010 står på 100 % uansett utetemperatur.",
-   "check": "Sjekk utetemperaturføleren som er valgt for regulatorene i 3700.010, sammen med funnet for 3200.010.",
+   "check": "Sjekk om 3700.010 bruker samme utetemperatursignal som 3200.010.",
    "since": "06.12"
   },
   {
    "severity": "info",
    "system": "Luftbehandling 3601.003",
    "title": "Avtrekksviften i 3601.003 går på ca. 1 190 m³/h om natta med 0 % pådrag.",
-   "check": "Sjekk om viften stopper helt om natta, og om luftmengdemåleren gir riktig verdi når viften står.",
+   "check": "Sjekk om viften står stille om natta, med viftestatus og luftmengdegiveren.",
    "since": "17.11"
   },
   {
    "severity": "info",
-   "system": "Kjøling 3700.002",
+   "system": "Kjølesentral 3700.002",
    "title": "Trykkmåleren i kjølesentralen viser 0,0 bar hele døgnet.",
-   "check": "Sjekk at trykkføleren er tilkoblet og gir riktig signal.",
+   "check": "Sjekk om trykkgiveren er koblet til og gir signal.",
    "since": "23.11"
   }
  ]
