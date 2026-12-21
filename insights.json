@@ -26,7 +26,7 @@
    "severity": "info",
    "system": "Kjølesentral 3700.002 (trykkmåler)",
    "title": "Trykkmåleren i kjølesentralen viser 0,0 bar hele døgnet.",
-   "check": "Sjekk tilkobling og føler for trykkmåleren i kjølesentralen.",
+   "check": "Sjekk tilkobling og føler for trykkmåleren i kjølesentralen. Er den ikke i bruk, merk datapunktet.",
    "since": "23.11"
   }
  ]
