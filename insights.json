@@ -5,7 +5,7 @@
    "severity": "warning",
    "system": "Varme 3200.010 (fasade nordvest og sørvest)",
    "title": "Varmeventilene i 3200.010 står på nesten 100 % både dag og natt.",
-   "check": "Sjekk utetemperaturføleren og sensorvalget for 3200.010 mot varmesentralens føler.",
+   "check": "Sjekk utetemperaturføleren og sensorvalget for 3200.010, og at ventilene ikke står i manuell overstyring.",
    "since": "28.11"
   },
   {
