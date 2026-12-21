@@ -5,14 +5,14 @@
    "severity": "warning",
    "system": "Varme 3200.010 (fasade nordvest og sørvest)",
    "title": "Varmeventilene i 3200.010 står på nesten 100 % både dag og natt.",
-   "check": "Sjekk utetemperaturføleren og sensorvalget for 3200.010 mot varmesentralens føler, og manuell overstyring.",
+   "check": "Sjekk utetemperaturføler og sensorvalg for 3200.010 mot varmesentralens føler, og manuell overstyring.",
    "since": "28.11"
   },
   {
    "severity": "warning",
    "system": "Varme 3700.010 (induksjon, kjølesentralen)",
    "title": "Varmeventilene i 3700.010 står på 99–100 % uansett utetemperatur.",
-   "check": "Sjekk utetemperaturføleren og sensorvalget for 3700.010, og at ventilene ikke står i manuell overstyring.",
+   "check": "Sjekk utetemperaturføler og sensorvalg for 3700.010, og at ventilene ikke står i manuell overstyring.",
    "since": "06.12"
   },
   {
@@ -26,7 +26,7 @@
    "severity": "info",
    "system": "Kjølesentral 3700.002 (trykkmåler)",
    "title": "Trykkmåleren i kjølesentralen viser 0,0 bar hele døgnet.",
-   "check": "Sjekk tilkobling og føler for trykkmåleren i kjølesentralen. Er den ikke i bruk, merk datapunktet.",
+   "check": "Sjekk tilkobling og føler for trykkmåleren i kjølesentralen. Ikke i bruk: merk datapunktet slik.",
    "since": "23.11"
   }
  ]
