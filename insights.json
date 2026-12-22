@@ -1,33 +1,33 @@
 {
- "checked_at": "21.12 06:49",
+ "checked_at": "22.12 06:48",
  "findings": [
   {
    "severity": "warning",
-   "system": "Varme 3200.010 (fasade nordvest og sørvest)",
+   "system": "Varme 3200.010",
    "title": "Varmeventilene i 3200.010 står på nesten 100 % både dag og natt.",
-   "check": "Sjekk utetemperaturføleren og sensorvalget for 3200.010, og at ventilene ikke står i manuell overstyring.",
+   "check": "Sjekk utetemperaturføleren og sensorvalget for ventilene i 3200.010.",
    "since": "28.11"
   },
   {
    "severity": "warning",
-   "system": "Varme 3700.010 (induksjon, kjølesentralen)",
+   "system": "Varme 3700.010",
    "title": "Varmeventilene i 3700.010 står på 99–100 % uansett utetemperatur.",
-   "check": "Sjekk utetemperaturføleren og sensorvalget for 3700.010, og at ventilene ikke står i manuell overstyring.",
+   "check": "Sjekk sensorvalget for ventilene i 3700.010 og 3700.011, og om utefølerne er tilkoblet.",
    "since": "06.12"
   },
   {
    "severity": "info",
-   "system": "Kjølesentral 3700.002 (trykkmåler)",
-   "title": "Trykkmåleren i kjølesentralen viser 0,0 bar hele døgnet.",
-   "check": "Sjekk tilkobling og føler for trykkmåleren i kjølesentralen. Er den ikke i bruk, bør datapunktet merkes.",
-   "since": "23.11"
+   "system": "Luftbehandling 3601.003",
+   "title": "Avtrekksviften i 3601.003 viser ca. 1 200 m³/h om natta, selv med 0 % pådrag.",
+   "check": "Sjekk luftstrømsmåleren og om avtrekksviften faktisk står stille om natta.",
+   "since": "17.11"
   },
   {
    "severity": "info",
-   "system": "Luftbehandling 3601.003",
-   "title": "Avtrekksviften i 3601.003 går på ca. 1 180–1 190 m³/h om natta med 0 % pådrag.",
-   "check": "Sjekk om avtrekksviften er stoppet i styringen og om spjeldet lukker tett om natta.",
-   "since": "17.11"
+   "system": "Kjøling 3700.002",
+   "title": "Trykkmåleren i kjølesentralen viser 0,0 bar hele døgnet.",
+   "check": "Sjekk føler og signalkabel ved kjølesentralen.",
+   "since": "23.11"
   }
  ]
 }
