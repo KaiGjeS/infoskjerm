@@ -1,6 +1,6 @@
 {
- "updated": "18:04",
- "date_label": "Mandag 21. desember 2026",
+ "updated": "06:04",
+ "date_label": "Tirsdag 22. desember 2026",
  "alarms": [
   {
    "prio": "A",
@@ -12,13 +12,6 @@
  ],
  "jobs_today": [
   {
-   "building": "Notenesgata 6",
-   "title": "Internkontroll av brannskiller.",
-   "responsible": "Kai Rune Gjervik",
-   "prio": "Høy",
-   "state": "Tildelt"
-  },
-  {
    "building": "S2 Lavblokk",
    "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
    "responsible": "Geir Palmar Godø",
@@ -27,7 +20,7 @@
   }
  ],
  "new_last_24h": 0,
- "open_total": 83,
+ "open_total": 84,
  "kpis": [
   {
    "label": "Utetemperatur",
@@ -36,69 +29,69 @@
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "86",
+   "value": "70",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "52",
+   "value": "33",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "42,8",
+   "value": "41,8",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-21T18:04:00+01:00",
+ "updated_iso": "2026-12-22T06:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "21,6",
-   "extract": "20,6",
+   "supply": "22,5",
+   "extract": "20,4",
    "on": false
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "22,2",
-   "extract": "21,8",
+   "supply": "22,7",
+   "extract": "22,5",
    "on": false
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "21,0",
-   "extract": "20,6",
+   "supply": "21,3",
+   "extract": "20,4",
    "on": false
   },
   {
    "id": "3601.004",
    "name": "Østfasade",
-   "supply": "22,1",
-   "extract": "20,9",
+   "supply": "22,4",
+   "extract": "22,3",
    "on": false
   },
   {
    "id": "3601.006",
    "name": "Bibliotek",
-   "supply": "20,9",
-   "extract": "21,3",
-   "on": true
+   "supply": "18,8",
+   "extract": "18,5",
+   "on": false
   },
   {
    "id": "3601.008",
    "name": "Div. møterom",
-   "supply": "21,3",
-   "extract": "21,2",
-   "on": true
+   "supply": "23,1",
+   "extract": "22,2",
+   "on": false
   },
   {
    "id": "3601.010",
    "name": "Kantine",
-   "supply": "17,2",
-   "extract": "21,5",
+   "supply": "16,0",
+   "extract": "19,4",
    "on": false
   }
  ],
@@ -109,7 +102,7 @@
  "message": "",
  "pressure": {
   "label": "Trykk varmeanlegg",
-  "value": "2,03",
+  "value": "1,93",
   "unit": "bar",
   "low": false
  }
