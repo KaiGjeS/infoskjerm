@@ -1,5 +1,5 @@
 {
- "updated": "10:04",
+ "updated": "11:04",
  "date_label": "Tirsdag 22. desember 2026",
  "alarms": [
   {
@@ -12,6 +12,13 @@
  ],
  "jobs_today": [
   {
+   "building": "S1 Høyblokk",
+   "title": "Sjekk denne sikring i 11.etasje",
+   "responsible": "Steinar Engeseth",
+   "prio": "Høy",
+   "state": "Tildelt"
+  },
+  {
    "building": "S2 Lavblokk",
    "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
    "responsible": "Geir Palmar Godø",
@@ -19,17 +26,17 @@
    "state": "Tildelt"
   }
  ],
- "new_last_24h": 0,
- "open_total": 83,
+ "new_last_24h": 1,
+ "open_total": 84,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "8,4",
+   "value": "8,7",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "150",
+   "value": "128",
    "unit": "kW"
   },
   {
@@ -43,54 +50,54 @@
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-22T10:04:00+01:00",
+ "updated_iso": "2026-12-22T11:04:00+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "21,0",
-   "extract": "22,2",
+   "supply": "21,1",
+   "extract": "22,3",
    "on": true
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "20,9",
+   "supply": "20,8",
    "extract": "22,5",
    "on": true
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "21,0",
-   "extract": "21,8",
+   "supply": "21,3",
+   "extract": "21,7",
    "on": true
   },
   {
    "id": "3601.004",
    "name": "Østfasade",
-   "supply": "21,5",
-   "extract": "21,5",
+   "supply": "21,2",
+   "extract": "21,6",
    "on": true
   },
   {
    "id": "3601.006",
    "name": "Bibliotek",
-   "supply": "21,3",
+   "supply": "20,6",
    "extract": "21,1",
    "on": true
   },
   {
    "id": "3601.008",
    "name": "Div. møterom",
-   "supply": "21,6",
-   "extract": "21,0",
+   "supply": "21,7",
+   "extract": "21,1",
    "on": true
   },
   {
    "id": "3601.010",
    "name": "Kantine",
-   "supply": "21,3",
+   "supply": "21,4",
    "extract": "22,3",
    "on": true
   }
