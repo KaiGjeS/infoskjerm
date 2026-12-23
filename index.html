@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dagens innsikt – Rådhusdrift</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Federo&display=swap" rel="stylesheet">
 <style>
 /* VOICE: vaktromstavle – rolig, lesbar på 4 meters avstand, ingen pynt
    IDEA: tavla på vaktrommet: status øverst, dagens jobber som lapper
@@ -135,6 +135,19 @@ html.m .vent .t{font-size:12px}
 html.m .msg{padding:12px 14px;font-size:15px}
 html.m #err{position:fixed;font-size:18px}
 @media (min-width:700px){html.m .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}html.m .main{display:grid;grid-template-columns:1fr 1fr}html.m .vent{grid-template-columns:repeat(4,minmax(0,1fr))}html.m .mini .dual .n{font-size:24px}}
+/* HILSEN: dekker tavla i tidsrommet fra greeting.json (from/to), og forsvinner av seg selv */
+#hil{display:none;position:fixed;inset:0;z-index:10;overflow:hidden;background:linear-gradient(#0a1424,#142a45 55%,#2b4a6b);--u:min(1vw,1.35vh);text-align:center;color:#fff4dc}
+#hil.on{display:block}
+#hil .tx{position:absolute;left:0;right:0;top:0;height:53%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 4vw}
+#hil .to{font-size:calc(var(--u)*3.4);font-weight:600}
+#hil .ti{font-family:Federo,Georgia,serif;font-size:calc(var(--u)*17);line-height:1.08;white-space:nowrap}
+#hil .si{font-family:Federo,Georgia,serif;font-size:calc(var(--u)*5.4);line-height:1.2;margin-top:calc(var(--u)*.6)}
+#hil svg{overflow:visible;position:absolute;left:0;bottom:0;width:100%;height:44%}
+#hil .sn{position:absolute;top:-3%;border-radius:50%;background:#fff;animation:sn linear infinite}
+@keyframes sn{to{transform:translate(4vw,106vh)}}
+#hil .al{display:none;position:absolute;left:0;right:0;bottom:0;padding:calc(var(--u)*1.2) 3vw;background:var(--red);color:#fff;font-size:calc(var(--u)*2.2);font-weight:700}
+html.m #hil{--u:1.35vw}
+@media (prefers-reduced-motion:reduce){#hil .sn{display:none}}
 </style>
 </head>
 <body>
@@ -151,6 +164,7 @@ html.m #err{position:fixed;font-size:18px}
   </section>
   <section class="vent" id="vent"></section>
 </div>
+<div id="hil"></div>
 <div id="err">Henter data …</div>
 <script>
 {
@@ -169,7 +183,7 @@ const fit=()=>{if(MOB)return;const st=$('stage');const ar=innerWidth/Math.max(in
   const k=Math.min(innerWidth/W,innerHeight/H);st.style.transform=`translate(-50%,-50%) scale(${k})`};
 addEventListener('resize',fit);fit();
 const pc=p=>p==='A'||p==='Høy'?'var(--red)':p==='B'||p==='Middels'?'var(--amb)':p==='C'?'var(--blu)':'var(--mut)';
-const PAGE_VERSION='14';
+const PAGE_VERSION='15';
 // Live klokke (norsk tid uansett hvilken tidssone TV-en står i)
 const CF=new Intl.DateTimeFormat('nb-NO',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 const tick=()=>{const p={};CF.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
@@ -272,6 +286,40 @@ async function load(){
   catch(e){if(!$('upd').textContent||$('upd').textContent==='–'){$('err').style.display='grid';$('err').textContent='Fant ikke data – prøver igjen om litt'}}
 }
 load();setInterval(load,5*60*1000);
+// Hilsen: vises i stedet for tavla mellom from og to i greeting.json. ?hilsen=1 viser den uansett tid
+let HIL=null;
+function town(){
+  // Ålesund ved vannet: [x, bredde, høyde, taktype, farge]
+  const H=[[-10,130,150,'g','#6d4a4a'],[120,120,190,'b','#7a6a4c'],[240,74,235,'t','#5b6b72'],[314,140,165,'s','#75504a'],[454,118,200,'g','#4f6a66'],[572,136,170,'b','#80705a'],[708,80,210,'t','#6f4648'],[788,130,185,'s','#56687c'],[918,120,160,'g','#7d6748'],[1038,140,205,'b','#6a4f58'],[1178,76,230,'t','#7a6a4c'],[1254,126,170,'g','#506b68'],[1380,120,195,'s','#75504a'],[1500,120,160,'b','#5b6b72']];
+  const B=400,star=(x,y,r)=>`<path fill="#ffd98a" d="M${[...Array(10)].map((_,i)=>{const a=Math.PI*(i/5-.5),q=i%2?r*.42:r;return (x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}).join('L')}Z"/>`;
+  const g=H.map(([x,w,h,t,c],i)=>{
+    const y=B-h,m=x+w/2,R=x+w;
+    const roof=t==='g'?`M${x} ${y}L${m} ${y-70}L${R} ${y}`
+      :t==='b'?`M${x} ${y}C${x+w*.12} ${y-6} ${x+w*.2} ${y-20} ${x+w*.2} ${y-40}C${x+w*.34} ${y-42} ${m-14} ${y-62} ${m} ${y-84}C${m+14} ${y-62} ${R-w*.34} ${y-42} ${R-w*.2} ${y-40}C${R-w*.2} ${y-20} ${R-w*.12} ${y-6} ${R} ${y}`
+      :t==='s'?`M${x} ${y}V${y-18}H${x+w*.18}V${y-40}H${x+w*.35}V${y-62}H${R-w*.35}V${y-40}H${R-w*.18}V${y-18}H${R}V${y}`
+      :`M${x-5} ${y}C${x+4} ${y-34} ${m-8} ${y-44} ${m} ${y-112}C${m+8} ${y-44} ${R-4} ${y-34} ${R+5} ${y}`;
+    let o=`<rect x="${x}" y="${y-1}" width="${w}" height="${h+1}" fill="${c}"/><path d="${roof}Z" fill="${t==='t'?'#2c3b4d':c}"/><path d="${roof}" fill="none" stroke="#eef4fa" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const n=t==='t'?2:3,gap=w/n;
+    for(let r=0;y+22+r*46<B-34;r++)for(let k=0;k<n;k++){
+      const wx=x+gap*(k+.5),wy=y+22+r*46,z=(i*7+r*5+k*3)%8;
+      if(z===0)o+=`<path d="M${wx-10} ${wy+28}V${wy+8}a10 9 0 0 1 20 0V${wy+28}Z" fill="#22303f"/>`+star(wx,wy+14,9);
+      else o+=`<path d="M${wx-10} ${wy+28}V${wy+8}a10 9 0 0 1 20 0V${wy+28}Z" fill="${z===3||z===6?'#2a394a':'#f6c56b'}"/>`}
+    return o}).join('');
+  return `<svg viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 400V210L170 120L330 215L520 90L700 200L900 60L1120 190L1300 105L1600 230V400Z" fill="#1c3552"/><rect y="400" width="1600" height="120" fill="#10233a"/><g id="twn">${g}</g><g opacity=".28" transform="matrix(1 0 0 -.6 0 648)"><use href="#twn"/></g><rect y="396" width="1600" height="12" fill="#dfe9f2"/></svg>`}
+function showHil(){
+  const h=HIL,n=Date.now(),on=!!h&&(q.has('hilsen')||(n>=Date.parse(h.from)&&n<Date.parse(h.to))),el=$('hil');
+  if(!on){el.className='';el.innerHTML='';el.dataset.k='';return}
+  const key=JSON.stringify(h);
+  if(el.dataset.k!==key){el.dataset.k=key;
+    el.innerHTML=town()+[...Array(45)].map((_,i)=>{const s=4+i*7%8,d=14+i*5%13;return `<i class="sn" style="left:${(i*37%103)-4}%;width:${s}px;height:${s}px;opacity:${.45+i%4*.15};animation-duration:${d}s;animation-delay:-${i*11%27}s"></i>`}).join('')+
+      `<div class="tx"><div class="to">${E(h.to_line)}</div><div class="ti">${E(h.title)}</div><div class="si">${E(h.signature)}</div></div><div class="al"></div>`;
+    el.className='on'}
+  // Ukvitterte alarmer skal synes også mens hilsenen står
+  const un=ALS.filter(a=>!a.ack),b=el.querySelector('.al');
+  b.style.display=un.length?'block':'none';b.textContent=un.length?`${un.length} ikke kvittert alarm${un.length>1?'er':''}: ${un[0].text}`:'';
+}
+async function loadHil(){try{const r=await fetch('greeting.json?t='+Date.now(),{cache:'no-store'});if(r.ok)HIL=await r.json()}catch(e){}showHil()}
+loadHil();setInterval(loadHil,60*1000);setInterval(showHil,5000);
 // Mål på nytt når skrift er lastet eller vinduet endres
 document.fonts&&document.fonts.ready.then(()=>{last&&render(last);showIns(false)});addEventListener('resize',()=>last&&render(last));
 }
