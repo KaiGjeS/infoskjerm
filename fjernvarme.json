@@ -1,7 +1,7 @@
 {
- "updated": "15:10",
- "updated_iso": "2026-12-23T15:10:00+01:00",
- "upto": "15:10",
+ "updated": "16:10",
+ "updated_iso": "2026-12-23T16:10:00+01:00",
+ "upto": "16:10",
  "page_version": "1",
  "consumers": [
   {
@@ -19,8 +19,8 @@
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "today": 69.2,
-   "yesterday": 105
+   "today": 77.3,
+   "yesterday": 111
   },
   {
    "id": "3601.004",
@@ -31,7 +31,7 @@
   {
    "id": "3601.006",
    "name": "Bibliotek",
-   "today": 10,
+   "today": 12,
    "yesterday": 49
   },
   {
@@ -43,26 +43,26 @@
   {
    "id": "3200.010",
    "name": "Nordvest fasade",
-   "today": 149.5,
-   "yesterday": 160
+   "today": 169.8,
+   "yesterday": 172
   },
   {
    "id": "3200.010",
    "name": "Sørvest fasade",
-   "today": 208.5,
-   "yesterday": 219.8
+   "today": 233.8,
+   "yesterday": 236.8
   },
   {
    "id": "3200.011",
    "name": "Nordøst fasade",
-   "today": 142.3,
-   "yesterday": 172.8
+   "today": 158.5,
+   "yesterday": 183.7
   },
   {
    "id": "3200.011",
    "name": "Sørøst fasade",
-   "today": 188.5,
-   "yesterday": 189
+   "today": 206.7,
+   "yesterday": 201
   }
  ]
 }
