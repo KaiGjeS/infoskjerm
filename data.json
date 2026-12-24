@@ -1,6 +1,6 @@
 {
- "updated": "18:04",
- "date_label": "Onsdag 23. desember 2026",
+ "updated": "06:04",
+ "date_label": "Torsdag 24. desember 2026",
  "alarms": [
   {
    "prio": "A",
@@ -17,87 +17,7 @@
    "responsible": "Geir Palmar Godø",
    "prio": "Lav",
    "state": "Tildelt"
-  }
- ],
- "new_last_24h": 1,
- "open_total": 66,
- "kpis": [
-  {
-   "label": "Utetemperatur",
-   "value": "10,4",
-   "unit": "°C"
   },
-  {
-   "label": "Strøm nå (hovedtavle T5)",
-   "value": "76",
-   "unit": "kW"
-  },
-  {
-   "label": "Varmeeffekt nå",
-   "value": "44",
-   "unit": "kW"
-  },
-  {
-   "label": "Fj.v.-temp. sekundær",
-   "value": "40,8",
-   "unit": "°C"
-  }
- ],
- "updated_iso": "2026-12-23T18:04:09+01:00",
- "vent": [
-  {
-   "id": "3601.001",
-   "name": "Kjernesone",
-   "supply": "20,7",
-   "extract": "20,3",
-   "on": false
-  },
-  {
-   "id": "3601.002",
-   "name": "Vestfasade",
-   "supply": "21,5",
-   "extract": "21,4",
-   "on": false
-  },
-  {
-   "id": "3601.003",
-   "name": "U01 og 1. etg",
-   "supply": "20,6",
-   "extract": "21,5",
-   "on": true
-  },
-  {
-   "id": "3601.004",
-   "name": "Østfasade",
-   "supply": "21,8",
-   "extract": "20,7",
-   "on": false
-  },
-  {
-   "id": "3601.006",
-   "name": "Bibliotek",
-   "supply": "20,2",
-   "extract": "21,0",
-   "on": true
-  },
-  {
-   "id": "3601.008",
-   "name": "Div. møterom",
-   "supply": "23,0",
-   "extract": "21,3",
-   "on": false
-  },
-  {
-   "id": "3601.010",
-   "name": "Kantine",
-   "supply": "16,6",
-   "extract": "21,4",
-   "on": false
-  }
- ],
- "page_version": "15",
- "jobs_yesterday": [],
- "jobs_tomorrow": [
   {
    "building": "S4/S6 Kremmergaarden",
    "title": "Rengjøring/støvsuging av avtrekksdiffusorer i tak",
@@ -106,6 +26,85 @@
    "state": "Tildelt"
   }
  ],
+ "new_last_24h": 1,
+ "open_total": 70,
+ "kpis": [
+  {
+   "label": "Utetemperatur",
+   "value": "10,7",
+   "unit": "°C"
+  },
+  {
+   "label": "Strøm nå (hovedtavle T5)",
+   "value": "47",
+   "unit": "kW"
+  },
+  {
+   "label": "Varmeeffekt nå",
+   "value": "35",
+   "unit": "kW"
+  },
+  {
+   "label": "Fj.v.-temp. sekundær",
+   "value": "40,4",
+   "unit": "°C"
+  }
+ ],
+ "updated_iso": "2026-12-24T06:04:19+01:00",
+ "vent": [
+  {
+   "id": "3601.001",
+   "name": "Kjernesone",
+   "supply": "21,2",
+   "extract": "20,1",
+   "on": false
+  },
+  {
+   "id": "3601.002",
+   "name": "Vestfasade",
+   "supply": "22,6",
+   "extract": "22,2",
+   "on": false
+  },
+  {
+   "id": "3601.003",
+   "name": "U01 og 1. etg",
+   "supply": "21,6",
+   "extract": "21,1",
+   "on": true
+  },
+  {
+   "id": "3601.004",
+   "name": "Østfasade",
+   "supply": "22,5",
+   "extract": "22,6",
+   "on": false
+  },
+  {
+   "id": "3601.006",
+   "name": "Bibliotek",
+   "supply": "20,2",
+   "extract": "19,7",
+   "on": false
+  },
+  {
+   "id": "3601.008",
+   "name": "Div. møterom",
+   "supply": "22,7",
+   "extract": "22,6",
+   "on": false
+  },
+  {
+   "id": "3601.010",
+   "name": "Kantine",
+   "supply": "19,9",
+   "extract": "21,0",
+   "on": false
+  }
+ ],
+ "page_version": "15",
+ "jobs_yesterday": [],
+ "jobs_tomorrow": [],
  "todo": [],
  "message": "",
  "pressure": {
