@@ -1,32 +1,32 @@
 {
- "checked_at": "24.12 06:45",
+ "checked_at": "25.12 06:44",
  "findings": [
   {
    "severity": "warning",
    "system": "Varme 3200.010",
-   "title": "Varmeventilene i 3200.010 står på nesten 100 % også i mild vær.",
-   "check": "Sjekk utetemperaturinngangen til 3200.010 og ventilpådraget.",
+   "title": "Varmeventilene i 3200.010 står fortsatt nesten på 100 % i mild vær.",
+   "check": "Sjekk sensorvalget for 3200.010 og velg en føler som gir riktig utetemperatur.",
    "since": "28.11"
   },
   {
    "severity": "warning",
    "system": "Varme 3700.010",
-   "title": "Varmeventilene i 3700.010 står på 100 % uansett utetemperatur.",
-   "check": "Sjekk utetemperaturinngangen til 3700.010 sammen med 3200.010.",
+   "title": "Varmeventilene i 3700.010 står fortsatt på 100 % uansett utetemperatur.",
+   "check": "Sjekk sensorvalget for 3700.010 og om datapunkt 270350 hører til riktig anlegg.",
    "since": "06.12"
   },
   {
    "severity": "info",
    "system": "Luftbehandling 3601.003",
-   "title": "Avtrekksviften i 3601.003 går på ca. 1 200 m³/h om natta med 0 % pådrag.",
-   "check": "Sjekk minstepådrag og spjeld for avtrekksviften om natta.",
+   "title": "Avtrekksviften i 3601.003 går på ca. 1 180 m³/h om natta med 0 % pådrag.",
+   "check": "Sjekk om viften stopper helt ved 0 % pådrag, og om luftmengdemåleren viser verdi når viften står.",
    "since": "17.11"
   },
   {
    "severity": "info",
-   "system": "Kjølesentral 3700.002 (trykkmåler)",
-   "title": "Trykkmåleren i kjølesentralen viser 0,0 bar hele tiden.",
-   "check": "Sjekk at trykkgiveren er tilkoblet og at signalet er lest inn.",
+   "system": "Kjølesentral 3700.002",
+   "title": "Trykkmåleren i kjølesentralen viser fortsatt 0,0 bar.",
+   "check": "Sjekk at trykkføleren er tilkoblet og gir signal, og at tilbakemeldingen fra pumpestyringen er koblet opp.",
    "since": "23.11"
   }
  ]
