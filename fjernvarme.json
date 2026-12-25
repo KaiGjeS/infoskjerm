@@ -1,14 +1,14 @@
 {
- "updated": "07:10",
- "updated_iso": "2026-12-25T07:10:00+01:00",
- "upto": "07:10",
+ "updated": "08:10",
+ "updated_iso": "2026-12-25T08:10:00+01:00",
+ "upto": "08:10",
  "page_version": "1",
  "consumers": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
    "today": 0,
-   "yesterday": 0.2
+   "yesterday": 1.2
   },
   {
    "id": "3601.002",
@@ -20,7 +20,7 @@
    "id": "3601.003",
    "name": "U01 og 1. etg",
    "today": 0,
-   "yesterday": 3.8
+   "yesterday": 14.5
   },
   {
    "id": "3601.004",
@@ -32,37 +32,37 @@
    "id": "3601.006",
    "name": "Bibliotek",
    "today": 0,
-   "yesterday": 0.2
+   "yesterday": 1.5
   },
   {
    "id": "3601.008",
    "name": "Div. møterom",
    "today": 0,
-   "yesterday": 0
+   "yesterday": 0.5
   },
   {
    "id": "3200.010",
    "name": "Nordvest fasade",
-   "today": 45.2,
-   "yesterday": 58.8
+   "today": 52.2,
+   "yesterday": 81.8
   },
   {
    "id": "3200.010",
    "name": "Sørvest fasade",
-   "today": 59.2,
-   "yesterday": 73.8
+   "today": 67.3,
+   "yesterday": 102.5
   },
   {
    "id": "3200.011",
    "name": "Nordøst fasade",
-   "today": 41.2,
-   "yesterday": 52.2
+   "today": 47.2,
+   "yesterday": 70.8
   },
   {
    "id": "3200.011",
    "name": "Sørøst fasade",
-   "today": 40.2,
-   "yesterday": 55.3
+   "today": 47.3,
+   "yesterday": 75.3
   }
  ]
 }
