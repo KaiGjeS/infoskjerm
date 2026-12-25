@@ -1,7 +1,7 @@
 {
- "updated": "15:10",
- "updated_iso": "2026-12-25T15:10:00+01:00",
- "upto": "15:10",
+ "updated": "16:10",
+ "updated_iso": "2026-12-25T16:10:00+01:00",
+ "upto": "16:10",
  "page_version": "1",
  "consumers": [
   {
@@ -43,26 +43,26 @@
   {
    "id": "3200.010",
    "name": "Nordvest fasade",
-   "today": 98.2,
-   "yesterday": 188
+   "today": 105.2,
+   "yesterday": 194.2
   },
   {
    "id": "3200.010",
    "name": "Sørvest fasade",
-   "today": 127.3,
-   "yesterday": 233.5
+   "today": 136.2,
+   "yesterday": 242.3
   },
   {
    "id": "3200.011",
    "name": "Nordøst fasade",
-   "today": 90.3,
-   "yesterday": 158.2
+   "today": 97.2,
+   "yesterday": 164.8
   },
   {
    "id": "3200.011",
    "name": "Sørøst fasade",
-   "today": 103.3,
-   "yesterday": 173.3
+   "today": 112.2,
+   "yesterday": 181
   }
  ]
 }
