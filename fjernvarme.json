@@ -1,7 +1,7 @@
 {
- "updated": "16:10",
- "updated_iso": "2026-12-25T16:10:00+01:00",
- "upto": "16:10",
+ "updated": "17:10",
+ "updated_iso": "2026-12-25T17:10:00+01:00",
+ "upto": "17:10",
  "page_version": "1",
  "consumers": [
   {
@@ -38,31 +38,31 @@
    "id": "3601.008",
    "name": "Div. møterom",
    "today": 0,
-   "yesterday": 8
+   "yesterday": 8.2
   },
   {
    "id": "3200.010",
    "name": "Nordvest fasade",
-   "today": 105.2,
-   "yesterday": 194.2
+   "today": 111.2,
+   "yesterday": 201.2
   },
   {
    "id": "3200.010",
    "name": "Sørvest fasade",
-   "today": 136.2,
-   "yesterday": 242.3
+   "today": 144.3,
+   "yesterday": 250.3
   },
   {
    "id": "3200.011",
    "name": "Nordøst fasade",
-   "today": 97.2,
-   "yesterday": 164.8
+   "today": 103.2,
+   "yesterday": 170.2
   },
   {
    "id": "3200.011",
    "name": "Sørøst fasade",
-   "today": 112.2,
-   "yesterday": 181
+   "today": 119.3,
+   "yesterday": 187.5
   }
  ]
 }
