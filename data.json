@@ -1,6 +1,6 @@
 {
- "updated": "18:04",
- "date_label": "Fredag 25. desember 2026",
+ "updated": "06:04",
+ "date_label": "Mandag 28. desember 2026",
  "alarms": [
   {
    "prio": "A",
@@ -27,89 +27,97 @@
   }
  ],
  "new_last_24h": 0,
- "open_total": 71,
+ "open_total": 73,
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "9,4",
+   "value": "5,8",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "64",
+   "value": "67",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "31",
+   "value": "66",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "39,9",
+   "value": "42,6",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-25T18:04:09+01:00",
+ "updated_iso": "2026-12-28T06:04:30+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "20,3",
-   "extract": "18,7",
-   "on": false
+   "supply": "21,1",
+   "extract": "21,4",
+   "on": true
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,7",
-   "extract": "20,2",
-   "on": false
+   "supply": "22,4",
+   "extract": "22,0",
+   "on": true
   },
   {
    "id": "3601.003",
    "name": "U01 og 1. etg",
-   "supply": "20,5",
-   "extract": "20,5",
-   "on": false
+   "supply": "21,3",
+   "extract": "21,1",
+   "on": true
   },
   {
    "id": "3601.004",
    "name": "Østfasade",
-   "supply": "22,4",
-   "extract": "22,4",
-   "on": false
+   "supply": "25,7",
+   "extract": "21,1",
+   "on": true
   },
   {
    "id": "3601.006",
    "name": "Bibliotek",
-   "supply": "18,8",
-   "extract": "17,6",
+   "supply": "18,5",
+   "extract": "17,7",
    "on": false
   },
   {
    "id": "3601.008",
    "name": "Div. møterom",
-   "supply": "23,0",
-   "extract": "20,9",
+   "supply": "22,7",
+   "extract": "20,7",
    "on": false
   },
   {
    "id": "3601.010",
    "name": "Kantine",
-   "supply": "20,8",
-   "extract": "22,0",
+   "supply": "15,4",
+   "extract": "19,7",
    "on": false
   }
  ],
  "page_version": "15",
  "jobs_yesterday": [],
- "jobs_tomorrow": [],
+ "jobs_tomorrow": [
+  {
+   "building": "S2 Lavblokk",
+   "title": "Inspeksjon/rengjøring av rist, nedkjøringsrampe til 1U",
+   "responsible": "",
+   "prio": "Middels",
+   "state": "Tildelt"
+  }
+ ],
  "todo": [],
  "message": "",
  "pressure": {
   "label": "Trykk varmeanlegg",
-  "value": "1,83",
+  "value": "1,93",
   "unit": "bar",
   "low": false
  }
