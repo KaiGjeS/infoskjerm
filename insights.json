@@ -1,11 +1,11 @@
 {
- "checked_at": "28.12 06:45",
+ "checked_at": "29.12 06:47",
  "findings": [
   {
    "severity": "warning",
    "system": "Varme 3200.010",
    "title": "Varmeventilene i 3200.010 står nesten fullt åpne i mild vær.",
-   "check": "Sjekk utetemperaturføleren og valget av utetemperatur for reguleringen i 3200.010.",
+   "check": "Sjekk utetemperaturføleren og valget av føler på regulatoren for 3200.010.",
    "since": "28.11"
   },
   {
@@ -16,18 +16,32 @@
    "since": "06.12"
   },
   {
+   "severity": "warning",
+   "system": "Varme 3200.011",
+   "title": "Varmeventilene i 3200.011 står på nesten 100 % siden mandag formiddag.",
+   "check": "Sjekk om ventilene står i manuell eller fastkjørt modus, og om kurven for 3200.011 er endret.",
+   "since": "29.12"
+  },
+  {
    "severity": "info",
    "system": "Luftbehandling 3601.003",
-   "title": "Avtrekksviften i 3601.003 går på ca. 1 180 m³/h med 0 % pådrag utenom driftstid.",
-   "check": "Sjekk om viften faktisk stopper utenom driftstid, og om luftmengdemåleren viser riktig ved 0 % pådrag.",
+   "title": "Avtrekksviften i 3601.003 går på ca. 1 200 m³/h med 0 % pådrag utenom driftstid.",
+   "check": "Sjekk om avtrekksspjeldet lukker tett utenom driftstid, og om luftmengdemåleren er riktig kalibrert.",
    "since": "17.11"
   },
   {
    "severity": "info",
    "system": "Kjølesentral 3700.002",
    "title": "Trykkmåleren i kjølesentralen viser fortsatt 0,0 bar.",
-   "check": "Be driftsansvarlig sjekke føleren og koblingen på trykkmåleren i kjølesentralen.",
+   "check": "Sjekk at trykkføleren er tilkoblet og gir signal til styringen.",
    "since": "23.11"
+  },
+  {
+   "severity": "info",
+   "system": "Luftbehandling 3601.008",
+   "title": "Returtemperaturen i 3601.008 viser -30 °C hele døgnet.",
+   "check": "Sjekk at returføleren er tilkoblet og gir signal.",
+   "since": "29.12"
   }
  ]
 }
