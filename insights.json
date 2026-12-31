@@ -1,32 +1,39 @@
 {
- "checked_at": "30.12 06:47",
+ "checked_at": "31.12 06:47",
  "findings": [
   {
    "severity": "warning",
    "system": "Varme 3200.010",
-   "title": "Varmeventilene i 3200.010 står nesten fullt åpne i mild vær.",
-   "check": "Sjekk utetemperaturføleren og valget for regulator 3200.010 (valgt føler viser 0 °C).",
+   "title": "Varmeventilene i 3200.010 står på 99–100 % i mild vær.",
+   "check": "Sjekk utetemperaturføleren og valgt utetemperatur for 3200.010 mot ute.",
    "since": "28.11"
   },
   {
    "severity": "warning",
    "system": "Varme 3200.011",
-   "title": "Varmeventilene i 3200.011 står på nesten 100 % i mild vær.",
-   "check": "Sjekk ventilstyring og utetemperaturvalg for 3200.011 i varmesentralen.",
+   "title": "Varmeventilene i 3200.011 står på 75–100 % i mild vær.",
+   "check": "Sjekk valgt utetemperatur og varmekurven for 3200.011 mot ute.",
    "since": "29.12"
+  },
+  {
+   "severity": "warning",
+   "system": "Luftbehandling 3601.001",
+   "title": "Varmebatteriet i 3601.001 bruker 125–158 kWh per døgn siden 28.12.",
+   "check": "Sjekk varmebatteriets ventil og pumpe, og hva som ble endret i regulering 28.12.",
+   "since": "31.12"
   },
   {
    "severity": "info",
    "system": "Luftbehandling 3601.003",
    "title": "Avtrekksviften i 3601.003 går på ca. 1 200 m³/h om natten med 0 % pådrag.",
-   "check": "Sjekk luftmengdemåleren og spjeldet .05-KAA001 for avtrekksviften om natten.",
+   "check": "Sjekk om viftens minimumsflyt om natten er bevisst, eller om den skal stoppe utenfor driftstid.",
    "since": "17.11"
   },
   {
    "severity": "info",
-   "system": "Kjølesentral 3700.002",
-   "title": "Trykkmåleren i kjølesentralen viser fortsatt 0,0 bar.",
-   "check": "Sjekk om trykkgiveren er tilkoblet og gir signal, og kontroller trykket manuelt om mulig.",
+   "system": "Kjølesentral 3700",
+   "title": "Trykkmåleren i kjølesentralen viser 0,0 bar i 38 døgn.",
+   "check": "Sjekk om trykkmåleren er tilkoblet og gir riktig signal.",
    "since": "23.11"
   },
   {
