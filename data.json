@@ -1,6 +1,6 @@
 {
- "updated": "18:04",
- "date_label": "Onsdag 30. desember 2026",
+ "updated": "06:04",
+ "date_label": "Torsdag 31. desember 2026",
  "alarms": [
   {
    "prio": "A",
@@ -11,93 +11,6 @@
   }
  ],
  "jobs_today": [
-  {
-   "building": "S2 Lavblokk",
-   "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
-   "responsible": "Geir Palmar Godø",
-   "prio": "Lav",
-   "state": "Tildelt"
-  }
- ],
- "new_last_24h": 0,
- "open_total": 74,
- "kpis": [
-  {
-   "label": "Utetemperatur",
-   "value": "5,7",
-   "unit": "°C"
-  },
-  {
-   "label": "Strøm nå (hovedtavle T5)",
-   "value": "67",
-   "unit": "kW"
-  },
-  {
-   "label": "Varmeeffekt nå",
-   "value": "64",
-   "unit": "kW"
-  },
-  {
-   "label": "Fj.v.-temp. sekundær",
-   "value": "43,1",
-   "unit": "°C"
-  }
- ],
- "updated_iso": "2026-12-30T18:04:21+01:00",
- "vent": [
-  {
-   "id": "3601.001",
-   "name": "Kjernesone",
-   "supply": "21,9",
-   "extract": "20,1",
-   "on": false
-  },
-  {
-   "id": "3601.002",
-   "name": "Vestfasade",
-   "supply": "22,0",
-   "extract": "21,4",
-   "on": false
-  },
-  {
-   "id": "3601.003",
-   "name": "U01 og 1. etg",
-   "supply": "22,5",
-   "extract": "21,9",
-   "on": true
-  },
-  {
-   "id": "3601.004",
-   "name": "Østfasade",
-   "supply": "21,9",
-   "extract": "20,4",
-   "on": false
-  },
-  {
-   "id": "3601.006",
-   "name": "Bibliotek",
-   "supply": "21,2",
-   "extract": "20,1",
-   "on": true
-  },
-  {
-   "id": "3601.008",
-   "name": "Div. møterom",
-   "supply": "22,2",
-   "extract": "19,9",
-   "on": false
-  },
-  {
-   "id": "3601.010",
-   "name": "Kantine",
-   "supply": "15,1",
-   "extract": "20,8",
-   "on": false
-  }
- ],
- "page_version": "15",
- "jobs_yesterday": [],
- "jobs_tomorrow": [
   {
    "building": "S1 Høyblokk",
    "title": "Utskifting av nødlys – avvik etter årskontroll 2026",
@@ -116,6 +29,100 @@
    "building": "S4/S6 Kremmergaarden",
    "title": "Utbedring avvik etter årskontroll nødlys 2026",
    "responsible": "Kai Rune Gjervik",
+   "prio": "Høy",
+   "state": "Tildelt"
+  },
+  {
+   "building": "S2 Lavblokk",
+   "title": "Test - Kontrollere og ev. tømme fulle søppeldunker",
+   "responsible": "Geir Palmar Godø",
+   "prio": "Lav",
+   "state": "Tildelt"
+  }
+ ],
+ "new_last_24h": 0,
+ "open_total": 74,
+ "kpis": [
+  {
+   "label": "Utetemperatur",
+   "value": "5,0",
+   "unit": "°C"
+  },
+  {
+   "label": "Strøm nå (hovedtavle T5)",
+   "value": "53",
+   "unit": "kW"
+  },
+  {
+   "label": "Varmeeffekt nå",
+   "value": "39",
+   "unit": "kW"
+  },
+  {
+   "label": "Fj.v.-temp. sekundær",
+   "value": "42,4",
+   "unit": "°C"
+  }
+ ],
+ "updated_iso": "2026-12-31T06:04:26+01:00",
+ "vent": [
+  {
+   "id": "3601.001",
+   "name": "Kjernesone",
+   "supply": "22,0",
+   "extract": "19,4",
+   "on": false
+  },
+  {
+   "id": "3601.002",
+   "name": "Vestfasade",
+   "supply": "22,1",
+   "extract": "21,6",
+   "on": false
+  },
+  {
+   "id": "3601.003",
+   "name": "U01 og 1. etg",
+   "supply": "22,1",
+   "extract": "20,9",
+   "on": true
+  },
+  {
+   "id": "3601.004",
+   "name": "Østfasade",
+   "supply": "21,6",
+   "extract": "21,7",
+   "on": false
+  },
+  {
+   "id": "3601.006",
+   "name": "Bibliotek",
+   "supply": "18,3",
+   "extract": "18,2",
+   "on": false
+  },
+  {
+   "id": "3601.008",
+   "name": "Div. møterom",
+   "supply": "22,5",
+   "extract": "19,8",
+   "on": false
+  },
+  {
+   "id": "3601.010",
+   "name": "Kantine",
+   "supply": "15,9",
+   "extract": "20,2",
+   "on": false
+  }
+ ],
+ "page_version": "15",
+ "jobs_yesterday": [],
+ "jobs_tomorrow": [
+  {
+   "building": "S4/S6 Kremmergaarden",
+   "title": "Rengjøring av rist i renne i S/Ø - 2U",
+   "responsible": "Tom Erik Barstad",
    "prio": "Høy",
    "state": "Tildelt"
   }
