@@ -1,19 +1,19 @@
 {
- "updated": "10:04",
+ "updated": "11:04",
  "date_label": "Torsdag 31. desember 2026",
  "alarms": [
   {
    "prio": "A",
    "text": "3601.006 Bibliotek – Frostvakt aktiv",
    "site": "Ålesund Rådhus",
-   "since": "31.12.2026 07:11",
+   "since": "31.12.2026 10:20",
    "ack": false
   },
   {
    "prio": "A",
    "text": "3601.006 Bibliotek – A-alarm: En eller flere kritiske alarmer på ventilasjonsanlegg",
    "site": "Ålesund Rådhus",
-   "since": "31.12.2026 07:11",
+   "since": "31.12.2026 10:20",
    "ack": false
   },
   {
@@ -59,39 +59,39 @@
  "kpis": [
   {
    "label": "Utetemperatur",
-   "value": "4,0",
+   "value": "3,9",
    "unit": "°C"
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "89",
+   "value": "75",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "155",
+   "value": "158",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "43,3",
+   "value": "43,7",
    "unit": "°C"
   }
  ],
- "updated_iso": "2026-12-31T10:04:13+01:00",
+ "updated_iso": "2026-12-31T11:04:16+01:00",
  "vent": [
   {
    "id": "3601.001",
    "name": "Kjernesone",
-   "supply": "22,7",
-   "extract": "21,9",
+   "supply": "22,8",
+   "extract": "22,0",
    "on": true
   },
   {
    "id": "3601.002",
    "name": "Vestfasade",
-   "supply": "21,8",
-   "extract": "22,7",
+   "supply": "21,9",
+   "extract": "22,9",
    "on": true
   },
   {
@@ -104,29 +104,29 @@
   {
    "id": "3601.004",
    "name": "Østfasade",
-   "supply": "22,8",
-   "extract": "21,4",
+   "supply": "22,7",
+   "extract": "21,5",
    "on": true
   },
   {
    "id": "3601.006",
    "name": "Bibliotek",
-   "supply": "21,3",
-   "extract": "19,6",
+   "supply": "19,3",
+   "extract": "18,4",
    "on": false
   },
   {
    "id": "3601.008",
    "name": "Div. møterom",
-   "supply": "21,1",
-   "extract": "19,7",
+   "supply": "20,7",
+   "extract": "19,6",
    "on": false
   },
   {
    "id": "3601.010",
    "name": "Kantine",
-   "supply": "14,9",
-   "extract": "19,7",
+   "supply": "15,1",
+   "extract": "20,0",
    "on": false
   }
  ],
