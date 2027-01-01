@@ -1,5 +1,5 @@
 {
- "updated": "14:04",
+ "updated": "15:04",
  "date_label": "Fredag 1. januar 2027",
  "alarms": [
   {
@@ -50,21 +50,21 @@
   },
   {
    "label": "Strøm nå (hovedtavle T5)",
-   "value": "66",
+   "value": "73",
    "unit": "kW"
   },
   {
    "label": "Varmeeffekt nå",
-   "value": "46",
+   "value": "45",
    "unit": "kW"
   },
   {
    "label": "Fj.v.-temp. sekundær",
-   "value": "43,8",
+   "value": "43,6",
    "unit": "°C"
   }
  ],
- "updated_iso": "2027-01-01T14:04:13+01:00",
+ "updated_iso": "2027-01-01T15:04:22+01:00",
  "vent": [
   {
    "id": "3601.001",
@@ -97,15 +97,15 @@
   {
    "id": "3601.006",
    "name": "Bibliotek",
-   "supply": "23,6",
-   "extract": "25,9",
+   "supply": "23,5",
+   "extract": "25,8",
    "on": false
   },
   {
    "id": "3601.008",
    "name": "Div. møterom",
-   "supply": "21,5",
-   "extract": "19,5",
+   "supply": "21,4",
+   "extract": "19,4",
    "on": false
   },
   {
